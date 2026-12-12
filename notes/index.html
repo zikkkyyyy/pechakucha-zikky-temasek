@@ -25,7 +25,7 @@ h1{font:800 26px/1.2 -apple-system,"Helvetica Neue",Arial,sans-serif;margin:0 0 
  <div class="card" id="notes"></div>
  <div class="meta"><span id="wc"></span><span id="clock">20</span></div>
  <div class="spk"><button id="spk" type="button">🔊 Listen to this page</button><select id="spd" aria-label="Speed"><option value="0.8">0.8×</option><option value="0.9" selected>0.9×</option><option value="1">1×</option></select></div>
- <div class="ctl"><button id="prev">←</button><button id="menuBtn">List</button><button id="play" class="main">Start</button><button id="next">→</button></div>
+ <div class="ctl"><button id="home" title="Back to the cover">⟲ Home</button><button id="prev">←</button><button id="menuBtn">List</button><button id="play" class="main">Start</button><button id="next">→</button></div>
 </div>
 <div id="menu"></div>
 <script>
@@ -48,7 +48,7 @@ function stop(){playing=false;if(tm){clearInterval(tm);tm=null;}paint();}
 function start(){if(D[i].part!=='main')return;playing=true;if(!tm)tm=setInterval(tick,100);paint();}
 $('spk').onclick=speak;if(window.speechSynthesis)speechSynthesis.onvoiceschanged=function(){};
 $('play').onclick=function(){if(D[i].part==='open'){show(i+1);}if(playing)stop();else{if(left<=0||left===SLIDE){left=SLIDE;}start();}};
-$('next').onclick=function(){show(i+1)};$('prev').onclick=function(){show(i-1)};
+$('home').onclick=function(){stop();show(0);};$('next').onclick=function(){show(i+1)};$('prev').onclick=function(){show(i-1)};
 var m=$('menu'),h='';D.forEach(function(s,k){if(k===0||D[k-1].part!==s.part)h+='<div class="h">'+LAB[s.part].toUpperCase()+'</div>';h+='<div data-k="'+k+'"><small>'+(s.part==='main'?k:(s.part==='open'?'0':k))+'</small>'+s.title.replace(/</g,'&lt;')+'</div>';});
 m.innerHTML=h;m.onclick=function(e){var t=e.target.closest('[data-k]');if(t){show(+t.getAttribute('data-k'));m.classList.remove('on');}else m.classList.remove('on');};
 $('menuBtn').onclick=function(){m.classList.add('on')};
