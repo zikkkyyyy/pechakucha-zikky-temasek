@@ -1068,17 +1068,17 @@ input[type=range]{accent-color:var(--amber);width:100%}
   </div>
 </section>
 
-<section class="slide" id="s-chat" data-notes="The shopper compares two items, then asks: is it oil-free? The bot forgot what 'it' meant. My fix: long memory, rewriting follow-ups with context, and follow-up prediction. Now the chat goes on.">
+<section class="slide" id="s-chat" data-notes="The shopper compares two items, then asks: is it oil-free? The bot forgot what 'it' meant: which item is it referring to? My fix: long memory, and rewriting each question with context.">
   <div class="eyebrow"><span>AI in e-commerce</span><span class="no"></span></div><div class="role rv" data-d="300">My role: designed memory and query rewrite</div>
   <h2>The chatbot forgot what “it” meant</h2>
-  <div style="display:flex;gap:16px;align-items:center"><div class="seg" id="chatseg"><button type="button" class="on" data-m="before">Before</button><button type="button" data-m="after">After: long memory and follow-ups</button></div></div>
+  <div style="display:flex;gap:16px;align-items:center"><div class="seg" id="chatseg"><button type="button" class="on" data-m="before">Before</button><button type="button" data-m="after">After: long memory</button></div></div>
   <div class="row" style="gap:18px">
     <div class="phone" style="flex:0 0 330px;align-self:stretch;justify-content:flex-start;overflow:hidden;padding:24px 20px 14px;gap:0;position:relative"><div style="position:absolute;top:9px;left:50%;width:70px;height:7px;margin-left:-35px;border-radius:4px;background:#D3DCEA"></div><div id="chat" style="display:flex;flex-direction:column;gap:8px;justify-content:flex-start;flex:1 1 0;min-height:0;overflow:hidden"></div><div id="fu" style="display:flex;flex-direction:column;gap:5px;margin-top:6px"></div><div style="margin-top:8px;display:flex;align-items:center;gap:8px;border:1.5px solid #D3DCEA;border-radius:999px;padding:7px 8px 7px 14px;background:#fff"><span style="flex:1;height:9px;border-radius:5px;background:#EEF2F7"></span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="background:#1F8FE0;border-radius:50%;padding:5px;box-sizing:border-box"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></div>
     <div style="display:flex;flex-direction:column;gap:10px;flex:1;min-width:0">
       <div class="card" style="flex:none;flex-direction:row;align-items:center;gap:16px;padding:12px 18px">
         <svg id="face" viewBox="0 0 120 120" width="96" height="96" style="flex:none"><g id="steam" opacity="0"><circle class="puff" cx="26" cy="22" r="7" fill="#C9D3E3"/><circle class="puff" cx="94" cy="22" r="7" fill="#C9D3E3" style="animation-delay:.4s"/></g><circle id="head" cx="60" cy="68" r="42" fill="#FFD166" stroke="#14233A" stroke-width="3"/><circle cx="43" cy="64" r="5" fill="#14233A"/><circle cx="77" cy="64" r="5" fill="#14233A"/><path id="brL" d="M33 52L53 52" stroke="#14233A" stroke-width="4" stroke-linecap="round"/><path id="brR" d="M87 52L67 52" stroke="#14233A" stroke-width="4" stroke-linecap="round"/><path id="mouth" d="M46 92L74 92" fill="none" stroke="#14233A" stroke-width="4" stroke-linecap="round"/><circle id="chL" cx="33" cy="80" r="7" fill="#FF8A80" opacity="0"/><circle id="chR" cx="87" cy="80" r="7" fill="#FF8A80" opacity="0"/></svg>
         <div style="display:flex;flex-direction:column;gap:6px"><div class="tag" style="font:500 15px var(--mono);letter-spacing:.08em;color:var(--mute)">THE SHOPPER · TURNS <b id="turns" style="color:var(--text)">0</b></div><div style="display:flex;gap:8px"><button class="btn" id="thUp" type="button" style="padding:6px 12px"><svg width="22" height="22" style="color:#3F8F96;vertical-align:middle"><use href="#i-thumb"/></svg></button><button class="btn" id="thDown" type="button" style="padding:6px 12px"><svg width="22" height="22" style="color:#5B6B82;vertical-align:middle;transform:rotate(180deg)"><use href="#i-thumb"/></svg></button><span id="rated" class="hint" style="align-self:center"></span></div></div></div>
-      <div class="card" style="flex:none;padding:12px 18px"><span class="tag mint">Query rewrite</span><div id="rw" style="font-size:18px;line-height:1.35;min-height:50px;color:var(--mute)">Each follow-up is rewritten with context</div></div>
+      <div class="card" style="flex:none;padding:12px 18px"><span class="tag mint">Query rewrite</span><div id="rw" style="font-size:18px;line-height:1.35;min-height:50px;color:var(--mute)">Each question is rewritten with context</div></div>
       <div class="card" style="flex:1;padding:12px 18px"><span class="tag sky">Long memory</span>
         <div class="ctl">Raw history<div class="gauge"><i id="gRaw" style="background:var(--sky)"></i></div></div>
         <div class="ctl">Compressed memory<div class="gauge"><i id="gMem" style="background:var(--mint)"></i></div></div>
@@ -1907,7 +1907,7 @@ input[type=range]{accent-color:var(--amber);width:100%}
   function setFace(k){var f=FACE[k];$('brL').setAttribute('d',f.bl);$('brR').setAttribute('d',f.br);$('mouth').setAttribute('d',f.m);$('head').setAttribute('fill',f.head);$('chL').setAttribute('opacity',f.ch);$('chR').setAttribute('opacity',f.ch);$('steam').setAttribute('opacity',f.st);$('face').setAttribute('class',k==='angry'?'angry':'');}
   function chGauge(raw,mem){$('gRaw').style.width=raw+'%';$('gMem').style.width=mem+'%';}
   (function(){var c=document.getElementById('chat');if(c&&window.MutationObserver)new MutationObserver(function(){c.scrollTop=c.scrollHeight;}).observe(c,{childList:true,subtree:true});})();
-  function chReset(m){CH.mode=m;CH.turn=0;CH.stage=0;CH.busy=false;$('chat').innerHTML='';$('fu').innerHTML='';$('rw').textContent='Each follow-up is rewritten with context';$('rw').style.color='';$('turns').textContent='0';$('memchips').innerHTML='';$('rated').textContent='';chGauge(0,0);setFace('neutral');
+  function chReset(m){CH.mode=m;CH.turn=0;CH.stage=0;CH.busy=false;$('chat').innerHTML='';$('fu').innerHTML='';$('rw').textContent='Each question is rewritten with context';$('rw').style.color='';$('turns').textContent='0';$('memchips').innerHTML='';$('rated').textContent='';chGauge(0,0);setFace('neutral');
     [].forEach.call($('chatseg').children,function(b){b.classList.toggle('on',b.getAttribute('data-m')===m);});}
   function chTurn(q,rw,a,done){
     CH.busy=true;$('fu').innerHTML='';
@@ -1927,7 +1927,7 @@ input[type=range]{accent-color:var(--amber);width:100%}
       if(CH.turn===1){at(900,function(){chTurn('Is it oil-free?',null,'Sorry, which item are you referring to?',function(){setFace('angry');at(700,function(){$('thDown').click();});mk('div','hint','The bot lost “it”. Chat over.',$('fu'));});});}
       return;}
     if(CH.stage>=3){chCompress();return;}
-    mk('div','hint','Suggested follow-ups',$('fu'));
+    mk('div','hint','Try asking',$('fu'));
     CHS[CH.stage].forEach(function(c){var bt=mk('button','fup',c[0],$('fu'));bt.type='button';bt.addEventListener('click',function(){if(CH.busy)return;CH.stage++;chTurn(c[0],c[1],c[2],chNext);});});
   }
   function chCompress(){
