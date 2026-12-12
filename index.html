@@ -1073,21 +1073,19 @@ input[type=range]{accent-color:var(--amber);width:100%}
   </div>
 </section>
 
-<section class="slide" id="s-cb2" data-notes="Then the experience. Rewrite turns a short follow-up into a full question. Compression squeezes a long chat into a short memory. And follow-up suggestions guess what the shopper wants to ask next.">
+<section class="slide" id="s-cb2" data-notes="Then the experience. Shoppers write long, wordy messages. I rewrite each one into a short, clear instruction and store that in memory instead of the raw text. That saves context length and tokens. Then follow-up suggestions guess what they ask next.">
   <div class="eyebrow"><span>Story 2 · AI makes me stronger</span><span class="no"></span></div>
   
   <h2>Better experience, not only better answers</h2>
   <div class="cb3" style="gap:18px;margin-top:12px">
     <div class="cbchat" style="flex:1.7"><div class="cbhd"><span class="cbdot"></span>Shopee assistant</div>
       <div class="cbms">
-        <div class="cbub u rv" data-d="300">Compare these two air fryers</div>
-        <div class="cbub b rv" data-d="1000">Sure. A is 4L. B is 5L with an oil-free mode.</div>
-        <div class="cbub u rv" data-d="1900">is it oil-free?</div>
-        <div class="cbrw rv" data-d="2500"><span id="cbRw"></span></div>
-        <div class="cbub b rv" data-d="3900">Yes, model B has an oil-free mode.</div>
-        <div class="cbfu rv" data-d="4500"><small>Guess you want to ask</small><div><span class="cbtn2 rv" data-d="4700">Is it easy to clean?</span><span class="cbtn2 rv" data-d="5000">Any voucher for it?</span><span class="cbtn2 rv" data-d="5300">Place the order</span></div></div>
+        <div class="cbub u rv" data-d="300">Hi, I am looking at two air fryers, a 4L one and a 5L one. I try to cook with less oil, so which one is better for me, and does it have an oil-free mode?</div>
+        <div class="cbrw rv" data-d="1500"><span id="cbRw"></span></div>
+        <div class="cbub b rv" data-d="3600">Model B (5L) has an oil-free mode. It suits you.</div>
+        <div class="cbfu rv" data-d="4400"><small>Guess you want to ask</small><div><span class="cbtn2 rv" data-d="4600">Is it easy to clean?</span><span class="cbtn2 rv" data-d="4900">Any voucher for it?</span><span class="cbtn2 rv" data-d="5200">Place the order</span></div></div>
       </div></div>
-    <div class="cbx rv" data-d="500" style="flex:1;border-top:5px solid var(--sky)"><h3>Memory</h3><div class="cbts" id="cbTs"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="cbsum" id="cbSm">Comparing 2 air fryers · wants low oil</div></div>
+    <div class="cbx rv" data-d="500" style="flex:1;border-top:5px solid var(--sky)"><h3>Memory</h3><div class="cbts" id="cbTs"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="cbsum" id="cbSm">Compare A (4L) vs B (5L) · wants oil-free</div><p>A short instruction is saved, not the raw text. Less context, fewer tokens.</p></div>
   </div>
 </section>
 
@@ -1758,8 +1756,8 @@ input[type=range]{accent-color:var(--amber);width:100%}
       [].forEach.call(sc.querySelectorAll('.rv'),function(e){var d=+e.getAttribute('data-d')||0;at(d,function(){e.classList.add('on');});});return sc;}
     HOOKS['s-cb1']=function(){reveal('s-cb1');var L=$('cbL');L.classList.remove('on');at(1500,function(){L.classList.add('on');});};
     HOOKS['s-cb2']=function(){reveal('s-cb2');var t=$('cbTs'),sm=$('cbSm'),rw=$('cbRw');t.classList.remove('sq');sm.classList.remove('on');rw.textContent='';
-      at(2600,function(){typeText(rw,'Is air fryer B oil-free?');});
-      at(6000,function(){t.classList.add('sq');});at(6500,function(){sm.classList.add('on');});};
+      at(1700,function(){typeText(rw,'Compare A (4L) vs B (5L), wants oil-free');});
+      at(3200,function(){t.classList.add('sq');});at(3700,function(){sm.classList.add('on');});};
     HOOKS['s-cb3']=function(){reveal('s-cb3');};
     document.addEventListener('click',function(ev){var g=ev.target.closest&&ev.target.closest('[data-go]');if(!g)return;var el=document.getElementById(g.getAttribute('data-go')),i=slides.indexOf(el);if(i>=0)show(i);});
   })();
