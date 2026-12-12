@@ -1138,7 +1138,6 @@ input[type=range]{accent-color:var(--amber);width:100%}
     <div class="card hot" data-pop="r1" style="align-items:center;text-align:center"><svg viewBox="0 0 160 160" width="190" height="190"><circle cx="80" cy="80" r="60" fill="none" stroke="#D3DCEA" stroke-width="14"/><circle cx="80" cy="80" r="60" fill="none" stroke="#E58A00" stroke-width="14" stroke-linecap="round" stroke-dasharray="47.9 377" transform="rotate(-90 80 80)"/><text x="80" y="92" text-anchor="middle" font-size="34" font-weight="700" fill="#E58A00" font-family="Bricolage Grotesque,sans-serif">+12.7%</text></svg><p>satisfaction, from long memory</p></div>
     <div class="card hot" data-pop="r2" style="align-items:center;text-align:center"><svg viewBox="0 0 160 160" width="190" height="190"><circle cx="80" cy="80" r="60" fill="none" stroke="#D3DCEA" stroke-width="14"/><circle cx="80" cy="80" r="60" fill="none" stroke="#1F8FE0" stroke-width="14" stroke-linecap="round" stroke-dasharray="67.9 377" transform="rotate(-90 80 80)"/><text x="80" y="92" text-anchor="middle" font-size="34" font-weight="700" fill="#1F8FE0" font-family="Bricolage Grotesque,sans-serif">+18%</text></svg><p>resolution, from rebuilt product knowledge</p></div>
     <div class="card hot" data-pop="r3" style="align-items:center;text-align:center"><svg viewBox="0 0 160 160" width="190" height="190"><circle cx="80" cy="80" r="60" fill="none" stroke="#D3DCEA" stroke-width="14"/><circle cx="80" cy="80" r="60" fill="none" stroke="#E5484D" stroke-width="14" stroke-linecap="round" stroke-dasharray="3.8 377" transform="rotate(-90 80 80)"/><text x="80" y="92" text-anchor="middle" font-size="34" font-weight="700" fill="#E5484D" font-family="Bricolage Grotesque,sans-serif">+1%</text></svg><p>orders per user, from follow-up prompts</p></div>
-    <div class="card" style="align-items:center;justify-content:center;text-align:center;border:2px dashed var(--amber)"><span class="tag amber">Retention</span><div class="tbd" style="border:0;font-size:21px">[TBD] turns per conversation</div><p>the metric this work was built to move</p></div>
   </div>
 </section>
 
@@ -1683,7 +1682,7 @@ input[type=range]{accent-color:var(--amber);width:100%}
   var SLIDE_MS=20000, secs=[].slice.call(document.querySelectorAll('.slide:not(.skip)')), slides=[], partOf=[];
   secs.forEach(function(sc){var n=+sc.getAttribute('data-parts')||1;for(var k=1;k<=n;k++){slides.push(sc);partOf.push(k);}});
   var N=slides.length, TN2=slides.filter(function(x){return !x.classList.contains('untimed');}).length;
-  var INTRO="Hi everyone, I'm Zikky. Thank you all for your time; it is my honor to be here. I have five years of product management experience. Now at Monee, a fintech company working together with Shopee, I look after funding across multiple regions. Today is a PechaKucha-style presentation: 20 slides, 20 seconds each. It covers what I do, things about me, my day-to-day work, and AI topics I want to share. Okay, let's start.";
+  var INTRO="Hi everyone, I'm Zikky. Thank you for your time; it's an honor to be here. I have five years of product management experience. I'm now at Monee, a fintech company that works with Shopee, an e-commerce platform. I look after credit lending products and funding across multiple regions. Today is a PechaKucha-style presentation: 20 slides, 20 seconds each. I'll share what I do, a little about myself, and some AI topics. Okay, let's start.";
   function curNote(){return start.classList.contains('off')?noteOf(idx):INTRO;}
   function noteOf(i){var sc=slides[i];return (partOf[i]>1?sc.getAttribute('data-notes'+partOf[i]):null)||sc.getAttribute('data-notes')||'';}
   var stage=document.getElementById('stage'), fill=document.getElementById('fill'), clock=document.getElementById('clock');
@@ -1714,6 +1713,7 @@ input[type=range]{accent-color:var(--amber);width:100%}
     var ar=document.getElementById('nxarrow');if(ar)ar.classList.toggle('on',playing&&!ut&&elapsed>=SLIDE_MS&&(idx<N-1));
     playBtn.textContent=playing?'Pause':(finished?'Restart':'Play');
     var ap=slides[idx].classList.contains('appx');playBtn.disabled=ap;playBtn.style.opacity=ap?.35:'';playBtn.style.cursor=ap?'not-allowed':'';
+    paintNotesTimer();
   }
   function tick(t){
     if(playing){
@@ -1748,17 +1748,37 @@ input[type=range]{accent-color:var(--amber);width:100%}
   document.getElementById('prev').addEventListener('click',goPrev);
   var nwin=null;
   notes.classList.remove('on');
+  function paintNotesTimer(){
+    if(!nwin||nwin.closed)return;
+    try{var timer=nwin.document.getElementById('noteTimer');if(!timer)return;var cover=!start.classList.contains('off'),untimed=slides[idx].classList.contains('untimed');timer.textContent=cover?'Cover · not timed':untimed?'Untimed':String(Math.max(0,Math.ceil((SLIDE_MS-elapsed)/1000))).padStart(2,'0')+'s'+(playing?'':' · Paused');}catch(e){}
+  }
   function pushNotes(){
     if(!nwin||nwin.closed)return;
-    try{var d=nwin.document;d.getElementById('n').textContent=curNote();d.getElementById('p').textContent=start.classList.contains('off')?(idx+1)+' / '+slides.length:'Cover';}catch(e){}
+    try{var d=nwin.document;d.getElementById('n').textContent=curNote();d.getElementById('p').textContent=start.classList.contains('off')?(idx+1)+' / '+slides.length:'Cover';paintNotesTimer();}catch(e){}
   }
   window.__nav=function(d){show(idx+d);};
   window.__pp=function(){setPlaying(!playing);};
-  function toggleNotes(){
+  async function toggleNotes(){
     if(nwin&&!nwin.closed){nwin.close();nwin=null;return;}
+    if('documentPictureInPicture' in window){
+      try{
+        nwin=await window.documentPictureInPicture.requestWindow({width:560,height:420});
+        var d=nwin.document;
+        d.title='Speaker notes';
+        d.body.style.cssText='margin:0;font:22px/1.5 -apple-system,Helvetica,Arial,sans-serif;color:#14233A;background:#fff';
+        var bar=d.createElement('div');bar.style.cssText='padding:8px 14px;background:#14233A;color:#fff;font:600 15px monospace;display:flex;gap:8px;align-items:center';
+        [['← Prev',function(){window.__nav(-1);}],['Play / Pause',function(){window.__pp();}],['Next →',function(){window.__nav(1);}]].forEach(function(item){var b=d.createElement('button');b.textContent=item[0];b.style.cssText='font:600 15px monospace;padding:6px 14px';b.addEventListener('click',item[1]);bar.appendChild(b);});
+        var pos=d.createElement('span');pos.id='p';pos.style.marginLeft='auto';bar.appendChild(pos);d.body.appendChild(bar);
+        var timer=d.createElement('div');timer.id='noteTimer';timer.style.cssText='padding:10px 22px 0;color:#E58A00;font:700 28px -apple-system,Helvetica,Arial,sans-serif';d.body.appendChild(timer);
+        var text=d.createElement('div');text.id='n';text.style.padding='18px 22px';d.body.appendChild(text);
+        d.addEventListener('keydown',function(e){if(e.key==='ArrowRight')window.__nav(1);else if(e.key==='ArrowLeft')window.__nav(-1);else if(e.key===' '){e.preventDefault();window.__pp();}});
+        nwin.addEventListener('pagehide',function(){nwin=null;});pushNotes();return;
+      }catch(e){alert('Could not open the floating notes window. Please allow picture-in-picture and try again.');return;}
+    }
     nwin=window.open('','zikkyNotes','width=560,height=420');
-    if(!nwin){notes.classList.toggle('on');fit();return;}
-    nwin.document.write('<!DOCTYPE html><title>Speaker notes</title><body style="margin:0;font:22px/1.5 -apple-system,Helvetica,Arial,sans-serif;color:#14233A;background:#fff"><div style="padding:8px 14px;background:#14233A;color:#fff;font:600 15px monospace;display:flex;gap:8px;align-items:center"><button onclick="opener.__nav(-1)" style="font:600 15px monospace;padding:6px 14px">&larr; Prev</button><button onclick="opener.__pp()" style="font:600 15px monospace;padding:6px 14px">Play / Pause</button><button onclick="opener.__nav(1)" style="font:600 15px monospace;padding:6px 14px">Next &rarr;</button><span id="p" style="margin-left:auto"></span></div><div id="n" style="padding:18px 22px"></div><script>document.onkeydown=function(e){if(e.key==="ArrowRight")opener.__nav(1);else if(e.key==="ArrowLeft")opener.__nav(-1);else if(e.key===" "){e.preventDefault();opener.__pp();}};<\/script></body>');
+    if(!nwin){alert('Notes could not open. Please allow pop-ups for this site and try again.');return;}
+    alert('This browser does not support floating notes. The notes window may be hidden behind the presentation.');
+    nwin.document.write('<!DOCTYPE html><title>Speaker notes</title><body style="margin:0;font:22px/1.5 -apple-system,Helvetica,Arial,sans-serif;color:#14233A;background:#fff"><div style="padding:8px 14px;background:#14233A;color:#fff;font:600 15px monospace;display:flex;gap:8px;align-items:center"><button onclick="opener.__nav(-1)" style="font:600 15px monospace;padding:6px 14px">&larr; Prev</button><button onclick="opener.__pp()" style="font:600 15px monospace;padding:6px 14px">Play / Pause</button><button onclick="opener.__nav(1)" style="font:600 15px monospace;padding:6px 14px">Next &rarr;</button><span id="p" style="margin-left:auto"></span></div><div id="noteTimer" style="padding:10px 22px 0;color:#E58A00;font:700 28px -apple-system,Helvetica,Arial,sans-serif"></div><div id="n" style="padding:18px 22px"></div><script>document.onkeydown=function(e){if(e.key==="ArrowRight")opener.__nav(1);else if(e.key==="ArrowLeft")opener.__nav(-1);else if(e.key===" "){e.preventDefault();opener.__pp();}};<\/script></body>');
     nwin.document.close();pushNotes();
   }
   document.getElementById('nbtn').addEventListener('click',toggleNotes);
