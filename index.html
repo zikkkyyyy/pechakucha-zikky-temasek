@@ -848,7 +848,7 @@ input[type=range]{accent-color:var(--amber);width:100%}
 
 <div id="viewport"><div id="stage"><div id="nxarrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
 
-<section class="slide" id="s-hook" data-notes="Hi everyone, I'm Zikky, honored to be here. Five years in product management, now at Monee across multiple regions. Twenty slides, twenty seconds each: what I do, who I am, my day-to-day work, and AI. Let's start: whose money is in every loan we lend?">
+<section class="slide" id="s-hook" data-notes="Hi, I'm Zikky, a PM for five years, across Thailand, Malaysia, Singapore and the US. You tap PayLater at Shopee and get a loan in seconds. Whose money is that? Some is our own, the rest is funders'. Bringing funders' money in is my job.">
   <div class="eyebrow"><span>Story</span><span class="no"></span></div>
   <h1>Whose money is in every loan we lend?</h1>
   <div class="scene"><svg viewBox="0 0 1120 380" preserveAspectRatio="xMidYMid meet">
@@ -1632,6 +1632,8 @@ input[type=range]{accent-color:var(--amber);width:100%}
   var SLIDE_MS=20000, secs=[].slice.call(document.querySelectorAll('.slide:not(.skip)')), slides=[], partOf=[];
   secs.forEach(function(sc){var n=+sc.getAttribute('data-parts')||1;for(var k=1;k<=n;k++){slides.push(sc);partOf.push(k);}});
   var N=slides.length, TN2=slides.filter(function(x){return !x.classList.contains('untimed');}).length;
+  var INTRO="Hi everyone, I'm Zikky. Thank you all for your time; it is my honor to be here. I have five years of product management experience, now at Monee, across multiple regions. Today is 20 slides, 20 seconds each: what I do, things about me, my day-to-day work, and AI topics I want to share. Okay, let's start.";
+  function curNote(){return start.classList.contains('off')?noteOf(idx):INTRO;}
   function noteOf(i){var sc=slides[i];return (partOf[i]>1?sc.getAttribute('data-notes'+partOf[i]):null)||sc.getAttribute('data-notes')||'';}
   var stage=document.getElementById('stage'), fill=document.getElementById('fill'), clock=document.getElementById('clock');
   var notes=document.getElementById('notes'), playBtn=document.getElementById('play'), start=document.getElementById('start');
@@ -1646,7 +1648,7 @@ input[type=range]{accent-color:var(--amber);width:100%}
     slides.forEach(function(s){s.classList.toggle('on',s===slides[idx]);s.classList.remove('pin');});slides[idx].setAttribute('data-part',partOf[idx]);var tt=slides[idx].getAttribute('data-title'+partOf[idx]);if(tt){var hh=slides[idx].querySelector('h2');if(hh)hh.textContent=tt;}var en=slides[idx].querySelector('.eyebrow .no');if(en)en.textContent=slides[idx].classList.contains('appx')?'Appendix':slides[idx].classList.contains('untimed')?'':(idx<9?'0':'')+(idx+1)+' / '+TN2;
     if(slides[idx].classList.contains('untimed'))playing=false;
     if(idx>prevIdx){var cur=slides[idx];void cur.offsetWidth;cur.classList.add('pin');setTimeout(function(){cur.classList.remove('pin');},700);}
-    notes.textContent=noteOf(idx);
+    notes.textContent=curNote();
     pushNotes();
     paint();
     var hk=HOOKS[slides[idx].id]; if(hk)hk(partOf[idx]);
@@ -1675,13 +1677,13 @@ input[type=range]{accent-color:var(--amber);width:100%}
   document.getElementById('go').addEventListener('click',begin);
   playBtn.addEventListener('click',function(){setPlaying(!playing);});
   document.getElementById('next').addEventListener('click',function(){show(idx+1);});
-  function goPrev(){if(idx===0){setPlaying(false);closePop();show(0);start.classList.remove('off');}else show(idx-1);}
+  function goPrev(){if(idx===0){setPlaying(false);closePop();show(0);start.classList.remove('off');notes.textContent=INTRO;pushNotes();}else show(idx-1);}
   document.getElementById('prev').addEventListener('click',goPrev);
   var nwin=null;
   notes.classList.remove('on');
   function pushNotes(){
     if(!nwin||nwin.closed)return;
-    try{var d=nwin.document;d.getElementById('n').textContent=noteOf(idx);d.getElementById('p').textContent=(idx+1)+' / '+slides.length;}catch(e){}
+    try{var d=nwin.document;d.getElementById('n').textContent=curNote();d.getElementById('p').textContent=start.classList.contains('off')?(idx+1)+' / '+slides.length:'Cover';}catch(e){}
   }
   window.__nav=function(d){show(idx+d);};
   window.__pp=function(){setPlaying(!playing);};
