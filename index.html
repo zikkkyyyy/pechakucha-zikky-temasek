@@ -557,6 +557,19 @@ button.chip:hover{border-color:var(--amber)}
 .cbfl .cbs{flex:1;display:flex;flex-direction:column;gap:12px}
 .cbfl .cbr{display:flex;align-items:center;gap:14px}
 .cbfl .cbr .cbx{flex-direction:row;align-items:center;gap:16px;padding:14px 18px}
+.fu-demo-layout{display:flex;gap:24px;flex:1;min-height:0;margin-top:4px}
+.fu-demo{width:340px;flex:none;background:#fff;border:2px solid #D3DCEA;border-radius:22px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;box-shadow:0 6px 18px rgba(20,35,58,.07)}
+.fu-demo .fu-head{font:700 14px var(--mono);color:var(--sky);letter-spacing:.04em}
+.fu-demo .fu-message{font:600 17px/1.35 var(--body);background:#E4F2F3;border-radius:14px;padding:11px 13px;color:var(--text)}
+.fu-demo .fu-label{font:600 14px var(--mono);color:var(--mute)}
+.fu-demo .fu-options{display:flex;flex-wrap:wrap;gap:7px}
+.fu-demo .fu-option{font:600 15px var(--body);background:#fff;border:1.5px solid var(--sky);color:#1768A8;border-radius:999px;padding:7px 10px;cursor:pointer}
+.fu-demo .fu-option[aria-pressed="true"]{background:#1F8FE0;color:#fff}
+.fu-demo .fu-response{font:500 16px/1.3 var(--body);color:var(--mute);min-height:64px}
+.fu-sources{flex:1;min-width:0;display:flex;flex-direction:column;gap:12px;justify-content:center}
+.fu-source{background:#fff;border-left:5px solid var(--amber);border-radius:14px;padding:13px 16px;box-shadow:0 4px 12px rgba(20,35,58,.06)}
+.fu-source b{display:block;font:700 21px var(--display);color:var(--text)}
+.fu-source span{display:block;font:500 17px/1.3 var(--body);color:var(--mute);margin-top:4px}
 .cbdn{font:700 15px var(--mono);color:#9AA8BA;text-align:center;margin:-4px 0}
 #agS2{display:grid;grid-template-columns:230px 36px 200px 36px 1fr 36px 150px;align-items:center;margin-top:30px;height:380px}
 #agS2 .agp{background:#fff;border:2px solid #FFD99A;border-radius:14px;padding:18px 16px;text-align:center;transition:background .3s}
@@ -950,7 +963,7 @@ input[type=range]{accent-color:var(--amber);width:100%}
   <h2>Assets run short on big repayment days</h2>
   <div class="scene"><svg viewBox="0 0 1120 380" style="width:100%;height:100%;display:block"><rect x="110" y="95" width="250" height="190" rx="22" fill="#fff" stroke="#1F8FE0" stroke-width="3"/><text x="235" y="82" text-anchor="middle" fill="#1F8FE0" font-family="IBM Plex Mono,monospace" font-size="22" font-weight="700">Eligible pool</text><circle class="g2d" cx="165" cy="160" r="14" fill="#1F8FE0" style="opacity:0;transition:opacity .4s"/><circle class="g2d" cx="220" cy="160" r="14" fill="#1F8FE0" style="opacity:0;transition:opacity .4s"/><circle class="g2d" cx="275" cy="160" r="14" fill="#1F8FE0" style="opacity:0;transition:opacity .4s"/><circle class="g2d" cx="165" cy="220" r="14" fill="#1F8FE0" style="opacity:0;transition:opacity .4s"/><circle class="g2d" cx="220" cy="220" r="14" fill="#1F8FE0" style="opacity:0;transition:opacity .4s"/><circle class="g2d" cx="275" cy="220" r="14" fill="#1F8FE0" style="opacity:0;transition:opacity .4s"/><g id="g2p" style="opacity:0;transition:opacity .4s"><rect x="105" y="298" width="260" height="34" rx="17" fill="#FFF1D9" stroke="#E58A00" stroke-width="2"/><text x="235" y="321" text-anchor="middle" fill="#14233A" font-family="IBM Plex Mono,monospace" font-size="18" font-weight="700">Payday: loans repaid</text></g><path class="g2w" d="M360 190 C450 190 470 85 560 85" fill="none" stroke="#C9D3E0" stroke-width="3" style="opacity:0;transition:opacity .3s"/><g class="g2f" style="opacity:0;transition:opacity .35s"><text x="570" y="72" fill="#1F8FE0" font-family="IBM Plex Mono,monospace" font-size="22" font-weight="700">Funder A</text><rect x="570" y="84" width="400" height="22" rx="11" fill="#E3EAF4"/><rect class="g2r" x="570" y="84" width="0" height="22" rx="11" fill="#1F8FE0" fill-opacity=".55" style="transition:width .9s"/></g><path class="g2w" d="M360 190 C450 190 470 185 560 185" fill="none" stroke="#C9D3E0" stroke-width="3" style="opacity:0;transition:opacity .3s"/><g class="g2f" style="opacity:0;transition:opacity .35s"><text x="570" y="172" fill="#E58A00" font-family="IBM Plex Mono,monospace" font-size="22" font-weight="700">Funder B</text><rect x="570" y="184" width="400" height="22" rx="11" fill="#E3EAF4"/><rect class="g2r" x="570" y="184" width="0" height="22" rx="11" fill="#E58A00" fill-opacity=".55" style="transition:width .9s"/></g><path class="g2w" d="M360 190 C450 190 470 285 560 285" fill="none" stroke="#C9D3E0" stroke-width="3" style="opacity:0;transition:opacity .3s"/><g class="g2f" style="opacity:0;transition:opacity .35s"><text x="570" y="272" fill="#3F8F96" font-family="IBM Plex Mono,monospace" font-size="22" font-weight="700">Funder C</text><rect x="570" y="284" width="400" height="22" rx="11" fill="#E3EAF4"/><rect class="g2r" x="570" y="284" width="0" height="22" rx="11" fill="#3F8F96" fill-opacity=".55" style="transition:width .9s"/></g><text x="560" y="362" text-anchor="middle" font-size="30" font-weight="800" fill="#14233A" font-family="Bricolage Grotesque,sans-serif" id="g2T" style="opacity:0;transition:opacity .4s">Everyone needs more than we have</text></svg></div>
 </section>
-<section class="slide" id="s-g3" data-notes="Third, pool quality can change as loans age, even if we sell nothing. That means the next funder may receive a weaker pool. So we need to consider not just availability, but quality over time.">
+<section class="slide" id="s-g3" data-notes="Third, pool quality can change as loans age, even if we sell nothing. For example, delinquency can rise over time, so the next funder may receive a weaker pool. We need to consider not just availability, but quality too.">
   <div class="eyebrow"><span>AI in finance</span><span class="no"></span></div>
   <h2>Pool quality decays over time</h2>
   <div class="scene"><svg viewBox="0 0 1120 380" style="width:100%;height:100%;display:block"><text x="260" y="52" text-anchor="middle" fill="#5B6B82" font-family="IBM Plex Mono,monospace" font-size="20" font-weight="700">The same pool, nothing sold</text><circle class="g3d" cx="110" cy="110" r="17" fill="#3F8F96" style="transition:fill .5s"/><circle class="g3d" cx="162" cy="110" r="17" fill="#3F8F96" style="transition:fill .5s"/><circle class="g3d" cx="214" cy="110" r="17" fill="#3F8F96" style="transition:fill .5s"/><circle class="g3d" cx="266" cy="110" r="17" fill="#3F8F96" style="transition:fill .5s"/><circle class="g3d" cx="318" cy="110" r="17" fill="#3F8F96" style="transition:fill .5s"/><circle class="g3d" cx="370" cy="110" r="17" fill="#3F8F96" style="transition:fill .5s"/><circle class="g3d" cx="110" cy="168" r="17" fill="#3F8F96" style="transition:fill .5s"/><circle class="g3d" cx="162" cy="168" r="17" fill="#3F8F96" style="transition:fill .5s"/><circle class="g3d" cx="214" cy="168" r="17" fill="#3F8F96" style="transition:fill .5s"/><circle class="g3d" cx="266" cy="168" r="17" fill="#3F8F96" style="transition:fill .5s"/><circle class="g3d" cx="318" cy="168" r="17" fill="#3F8F96" style="transition:fill .5s"/><circle class="g3d" cx="370" cy="168" r="17" fill="#3F8F96" style="transition:fill .5s"/><circle class="g3d" cx="110" cy="226" r="17" fill="#3F8F96" style="transition:fill .5s"/><circle class="g3d" cx="162" cy="226" r="17" fill="#3F8F96" style="transition:fill .5s"/><circle class="g3d" cx="214" cy="226" r="17" fill="#3F8F96" style="transition:fill .5s"/><circle class="g3d" cx="266" cy="226" r="17" fill="#3F8F96" style="transition:fill .5s"/><circle class="g3d" cx="318" cy="226" r="17" fill="#3F8F96" style="transition:fill .5s"/><circle class="g3d" cx="370" cy="226" r="17" fill="#3F8F96" style="transition:fill .5s"/><circle class="g3d" cx="110" cy="284" r="17" fill="#3F8F96" style="transition:fill .5s"/><circle class="g3d" cx="162" cy="284" r="17" fill="#3F8F96" style="transition:fill .5s"/><circle class="g3d" cx="214" cy="284" r="17" fill="#3F8F96" style="transition:fill .5s"/><circle class="g3d" cx="266" cy="284" r="17" fill="#3F8F96" style="transition:fill .5s"/><circle class="g3d" cx="318" cy="284" r="17" fill="#3F8F96" style="transition:fill .5s"/><circle class="g3d" cx="370" cy="284" r="17" fill="#3F8F96" style="transition:fill .5s"/><text id="g3s" x="260" y="352" text-anchor="middle" fill="#3F8F96" font-family="IBM Plex Mono,monospace" font-size="20" font-weight="700">Month 1: healthy</text><text x="680" y="95" fill="#5B6B82" font-family="IBM Plex Mono,monospace" font-size="20" font-weight="700">Delinquency ratio</text><rect x="680" y="112" width="360" height="30" rx="15" fill="#E3EAF4"/><rect id="g3b1" x="680" y="112" width="60" height="30" rx="15" fill="#3F8F96" style="transition:width 1s,fill .5s"/><line x1="960" y1="102" x2="960" y2="152" stroke="#14233A" stroke-width="3" stroke-dasharray="6 5"/><text x="960" y="96" text-anchor="middle" font-size="16" font-weight="700" fill="#14233A" font-family="IBM Plex Mono,monospace">cap</text><text x="760" y="215" fill="#5B6B82" font-family="IBM Plex Mono,monospace" font-size="20" font-weight="700">Cumulative default rate</text><rect x="680" y="232" width="360" height="30" rx="15" fill="#E3EAF4"/><rect id="g3b2" x="680" y="232" width="40" height="30" rx="15" fill="#3F8F96" style="transition:width 1s,fill .5s"/><line x1="960" y1="222" x2="960" y2="272" stroke="#14233A" stroke-width="3" stroke-dasharray="6 5"/><text id="g3t" x="860" y="320" text-anchor="middle" font-size="22" font-weight="800" fill="#14233A" font-family="Bricolage Grotesque,sans-serif" style="opacity:0;transition:opacity .4s">Quality falls on its own,</text><text id="g3t2" x="860" y="350" text-anchor="middle" font-size="22" font-weight="800" fill="#14233A" font-family="Bricolage Grotesque,sans-serif" style="opacity:0;transition:opacity .4s">so the next funder gets a weaker pool</text></svg></div>
@@ -1053,7 +1066,7 @@ input[type=range]{accent-color:var(--amber);width:100%}
     </div>
   </div>
 </section>
-<section class="slide" id="s-cb1" data-notes="To improve that experience, I worked on moving the chatbot from NLU to an LLM. The design has two layers: first the model recognises the user's intent, then it routes the question to the relevant knowledge base.">
+<section class="slide" id="s-cb1" data-notes="To improve that experience, I worked on moving the chatbot from NLU to an LLM. It recognises the user's intent and routes the question to the relevant knowledge base. I focused on the solution layer—and two features within it.">
   <div class="eyebrow"><span>AI in e-commerce</span><span class="no"></span></div><div class="role rv" data-d="300">My role: designed the two-layer solution and the knowledge bases</div>
   
   <h2>From NLU to LLM: a two-layer design</h2>
@@ -1069,7 +1082,7 @@ input[type=range]{accent-color:var(--amber);width:100%}
   </div>
 </section>
 
-<section class="slide" id="s-chat" data-notes="But answering one question isn't enough. Imagine a shopper asks, 'Is it oil-free?' after discussing a product. The bot forgot what 'it' meant. We used conversation memory to rewrite the follow-up with its context.">
+<section class="slide" id="s-chat" data-notes="The first feature was memory. Imagine a shopper asks, 'Is it oil-free?' after discussing a product, but the bot has forgotten what 'it' means. We used conversation memory to rewrite that follow-up with its context.">
   <div class="eyebrow"><span>AI in e-commerce</span><span class="no"></span></div><div class="role rv" data-d="300">My role: designed memory and query rewrite</div>
   <h2>The chatbot forgot what “it” meant</h2>
   <div style="display:flex;gap:16px;align-items:center"><div class="seg" id="chatseg"><button type="button" class="on" data-m="before">Before</button><button type="button" data-m="after">After: long memory</button></div></div>
@@ -1116,18 +1129,13 @@ input[type=range]{accent-color:var(--amber);width:100%}
     </div>
   </div>
 </section>
-<section class="slide" id="s-cb3" data-notes="That's where follow-up suggestions come in. We start with real questions users asked next, then draw from nearby topics. We can also suggest a natural next step, such as placing an order after a recommendation.">
+<section class="slide" id="s-cb3" data-notes="The second feature was follow-up suggestions. After an answer, we suggest a question the shopper can tap. The ideas come from real next questions, nearby topics, or the next step. I remember seeing similar ideas explored in ChatGPT around that time.">
   <div class="eyebrow"><span>AI in e-commerce</span><span class="no"></span></div><div class="role rv" data-d="300">My role: designed where follow-ups come from</div>
   
   <h2>Where the next question comes from</h2>
-  <div class="cbfl">
-    <div class="cbn rv" data-d="200">Last answer</div>
-    <div class="cbs">
-      <div class="cbr"><div class="cbar rv" data-d="700" style="width:50px;flex:none"></div><div class="cbx rv" data-d="900" style="flex:1"><h3 style="color:var(--amber);min-width:170px">Related topic</h3><p>What real users asked next</p><div class="cbc"><span class="rv" data-d="1500">Is it easy to clean?</span><span class="rv" data-d="1800">What size is it?</span></div></div></div>
-      <div class="cbdn rv" data-d="2300">↓ topics used up</div>
-      <div class="cbr"><div class="cbar rv" data-d="2500" style="width:50px;flex:none"></div><div class="cbx rv" data-d="2700" style="flex:1"><h3 style="color:var(--sky);min-width:170px">Extended topic</h3><p>Real queries from nearby topics</p><div class="cbc"><span class="k rv" data-d="3300">Did you want to ask: best air fryer recipes?</span></div></div></div>
-      <div class="cbr"><div class="cbar rv" data-d="3800" style="width:50px;flex:none"></div><div class="cbx rv" data-d="4000" style="flex:1"><h3 style="color:#3F8F96;min-width:170px">Related solution</h3><p>The natural next step</p><div class="cbc"><span class="g rv" data-d="4600">Recommended a product → place the order</span></div></div></div>
-    </div>
+  <div class="fu-demo-layout">
+    <div class="fu-demo"><div class="fu-head">SHOP ASSISTANT · ILLUSTRATIVE DEMO</div><div class="fu-message">This air fryer has an oil-free mode.</div><div class="fu-label">Suggested follow-up · tap one</div><div class="fu-options"><button type="button" class="fu-option" data-fu="clean" aria-pressed="false">Easy to clean?</button><button type="button" class="fu-option" data-fu="voucher" aria-pressed="false">Any voucher?</button><button type="button" class="fu-option" data-fu="order" aria-pressed="false">How do I order?</button></div><div class="fu-response" id="fuDemoResponse" aria-live="polite">Tap a suggestion to continue the conversation.</div></div>
+    <div class="fu-sources"><div class="fu-source"><b>Related questions</b><span>What real users asked next</span></div><div class="fu-source" style="border-color:var(--sky)"><b>Nearby topics</b><span>Real questions from related topics</span></div><div class="fu-source" style="border-color:var(--mint)"><b>Next step</b><span>For example, ordering after a recommendation</span></div></div>
   </div>
 </section>
 
@@ -1174,7 +1182,7 @@ input[type=range]{accent-color:var(--amber);width:100%}
   <div class="stats"><div class="stat hot" data-pop="wk1"><b>Tarot</b><span>astrology, with AI in the loop</span></div><div class="stat hot" data-pop="wk2"><b>Ledger</b><span>back-tap → screenshot → AI → books</span></div><div class="stat hot" data-pop="wk3"><b>Stocks</b><span>news and KOL posts → signals</span></div></div>
 </section>
 
-<section class="slide" id="s-ledger" data-notes="My third story is AI in my daily life. I'm too lazy to log every expense, so I built an iPhone Shortcut. I double-tap my phone, AI reads the transaction, and uncertain entries wait for my review.">
+<section class="slide" id="s-ledger" data-notes="My third story is AI in my daily life. I'm too lazy to log every expense, so I built an iPhone Shortcut. I double-tap my phone, AI reads a transaction screenshot, and uncertain entries wait for my review.">
   <div class="eyebrow"><span>AI in my daily life</span><span class="no"></span></div>
   <h2>A Shortcut links my phone to my ledger</h2>
   <div class="lgrow" id="ledRow">
@@ -1203,7 +1211,7 @@ input[type=range]{accent-color:var(--amber);width:100%}
   </div>
 </section>
 
-<section class="slide" id="s-tarot" data-notes="The second personal project is just for fun. I love tarot, but I don't always remember what the cards mean. So I built a small tool to draw a card and keep my own notes. Today's question: how is my interview going?">
+<section class="slide" id="s-tarot" data-notes="The second personal project is just for fun. I love tarot, but I don't always remember what the cards mean. So I built a small tool to draw a card and keep my own notes. Today's question: how is my interview going? Ten of Cups—looking good!">
   <div class="eyebrow"><span>AI in my daily life</span><span class="no"></span></div>
   <h2>Ask the cards: how is my interview going?</h2>
   <div class="row" style="flex-direction:column;gap:10px;align-items:stretch">
@@ -1217,7 +1225,7 @@ input[type=range]{accent-color:var(--amber);width:100%}
   </div>
 </section>
 
-<section class="slide" id="s-stock" data-notes="Finally, a stock bot. It reads major news and suggests entry, stop, and target levels. This one was a failed attempt—my tuition fee for learning. The numbers shown are only a demo, not investment advice.">
+<section class="slide" id="s-stock" data-notes="Finally, a stock bot. It reads major news and suggests entry, stop, and target levels. This one was a failed attempt—my tuition fee for learning. I'm still improving it. The numbers shown are a demo, not investment advice.">
   <div class="eyebrow"><span>AI in my daily life</span><span class="no"></span></div>
   <h2>My stock bot is paying tuition</h2>
   <div class="row" id="skRow" style="gap:14px;align-items:stretch;cursor:pointer">
@@ -1238,7 +1246,7 @@ input[type=range]{accent-color:var(--amber);width:100%}
   </div>
 </section>
 
-<section class="slide untimed" id="s-close" data-notes="Thank you. AI in finance, in e-commerce, in daily life. Happy to take questions.">
+<section class="slide untimed" id="s-close" data-notes="So those are my three stories: using AI in finance, improving the customer experience in e-commerce, and building things in my daily life. They reflect how I like to find a problem, learn by building, and keep improving. Thank you for listening. I'd be happy to take your questions.">
   <div class="eyebrow"><span>Q&amp;A</span><span class="no"></span></div>
   <div style="display:flex;align-items:center;justify-content:center;gap:22px;margin:18px 0 22px"><svg id="cbtn" class="hot" viewBox="0 0 300 220" style="width:96px;height:70px;flex:none"><g fill="#E58A00"><circle cx="40" cy="40" r="5"/><circle cx="250" cy="30" r="4"/><circle cx="270" cy="120" r="5"/><circle cx="25" cy="140" r="4"/></g><g fill="#1F8FE0"><circle cx="80" cy="20" r="4"/><circle cx="220" cy="190" r="5"/><circle cx="60" cy="190" r="4"/></g><circle cx="150" cy="110" r="84" fill="#3F8F96"/><path d="M104 112l32 32 62-70" fill="none" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/></svg><h2 style="font-size:78px;margin:0;line-height:1">Thank you</h2></div>
   <div class="row" style="gap:18px"><div class="cltile" style="background:#FFF4E0"><div class="badge amber" style="width:88px;height:88px"><svg style="width:46px;height:46px"><use href="#i-bank"/></svg></div><div class="clbig" style="color:var(--amber)">Dozens</div><h3>Funder integration</h3><p>One system for all of them</p></div><div class="cltile" style="background:#E8F3FC"><div class="badge sky" style="width:88px;height:88px"><svg style="width:46px;height:46px"><use href="#i-spark"/></svg></div><div class="clbig" style="color:var(--sky)">AI agent</div><h3>Pool selection</h3><p>In progress: plans the pools</p></div><div class="cltile" style="background:#E4F2F3"><div class="badge mint" style="width:88px;height:88px"><svg style="width:46px;height:46px"><use href="#i-star"/></svg></div><div class="clbig" style="color:var(--mint)">+18%</div><h3>Chatbot</h3><p>Answered became resolved</p></div><div class="cltile" style="background:#EEF1F6"><div class="badge slate" style="width:88px;height:88px"><svg style="width:46px;height:46px"><use href="#i-spark"/></svg></div><div class="clbig" style="color:var(--slate)">3 builds</div><h3>Weekend projects</h3><p>Ledger, tarot, stock bot</p></div></div>
@@ -1759,28 +1767,33 @@ input[type=range]{accent-color:var(--amber);width:100%}
   }
   window.__nav=function(d){show(idx+d);};
   window.__pp=function(){setPlaying(!playing);};
+  function setupNotesWindow(win){
+    var d=win.document;d.title='Speaker notes';
+    d.body.style.cssText='margin:0;font:22px/1.5 -apple-system,Helvetica,Arial,sans-serif;color:#14233A;background:#fff';
+    var bar=d.createElement('div');bar.style.cssText='padding:8px 10px;background:#14233A;color:#fff;font:600 15px monospace;display:flex;flex-wrap:wrap;gap:6px;align-items:center';
+    [['← Prev',function(){window.__nav(-1);}],['Play / Pause',function(){window.__pp();}],['Next →',function(){window.__nav(1);}]].forEach(function(item){var b=d.createElement('button');b.textContent=item[0];b.style.cssText='font:600 14px monospace;padding:6px 10px';b.addEventListener('click',item[1]);bar.appendChild(b);});
+    var indexButton=d.createElement('button');indexButton.textContent='Index';indexButton.setAttribute('aria-expanded','false');indexButton.style.cssText='font:600 14px monospace;padding:6px 10px';bar.appendChild(indexButton);
+    var pos=d.createElement('span');pos.id='p';pos.style.marginLeft='auto';bar.appendChild(pos);d.body.appendChild(bar);
+    var menu=d.createElement('div');menu.hidden=true;menu.style.cssText='max-height:200px;overflow:auto;background:#F5F7FB;padding:8px 12px;border-bottom:1px solid #D3DCEA';menu.setAttribute('aria-label','Appendix index');
+    document.querySelectorAll('#s-idx .ixt[data-go]').forEach(function(tile){var id=tile.getAttribute('data-go'),target=slides.findIndex(function(s){return s.id===id;});if(target<0)return;var b=d.createElement('button'),code=tile.querySelector('.ixn'),title=tile.querySelector('b');b.type='button';b.textContent=(code?code.textContent+' · ':'')+(title?title.textContent:'');b.style.cssText='display:block;width:100%;text-align:left;padding:8px;margin:3px 0;border:1px solid #D3DCEA;border-radius:8px;background:#fff;color:#14233A;font:600 15px -apple-system,Helvetica,Arial,sans-serif;cursor:pointer';b.addEventListener('click',function(){menu.hidden=true;indexButton.setAttribute('aria-expanded','false');start.classList.add('off');show(target);});menu.appendChild(b);});
+    d.body.appendChild(menu);indexButton.addEventListener('click',function(){menu.hidden=!menu.hidden;indexButton.setAttribute('aria-expanded',String(!menu.hidden));});
+    var timer=d.createElement('div');timer.id='noteTimer';timer.style.cssText='padding:10px 22px 0;color:#E58A00;font:700 28px -apple-system,Helvetica,Arial,sans-serif';d.body.appendChild(timer);
+    var text=d.createElement('div');text.id='n';text.style.padding='18px 22px';d.body.appendChild(text);
+    d.addEventListener('keydown',function(e){if(e.target&&e.target.tagName==='BUTTON')return;if(e.key==='ArrowRight')window.__nav(1);else if(e.key==='ArrowLeft')window.__nav(-1);else if(e.key===' '){e.preventDefault();window.__pp();}});
+    win.addEventListener('pagehide',function(){if(nwin===win)nwin=null;});pushNotes();
+  }
   async function toggleNotes(){
     if(nwin&&!nwin.closed){nwin.close();nwin=null;return;}
     if('documentPictureInPicture' in window){
       try{
         nwin=await window.documentPictureInPicture.requestWindow({width:560,height:420});
-        var d=nwin.document;
-        d.title='Speaker notes';
-        d.body.style.cssText='margin:0;font:22px/1.5 -apple-system,Helvetica,Arial,sans-serif;color:#14233A;background:#fff';
-        var bar=d.createElement('div');bar.style.cssText='padding:8px 14px;background:#14233A;color:#fff;font:600 15px monospace;display:flex;gap:8px;align-items:center';
-        [['← Prev',function(){window.__nav(-1);}],['Play / Pause',function(){window.__pp();}],['Next →',function(){window.__nav(1);}]].forEach(function(item){var b=d.createElement('button');b.textContent=item[0];b.style.cssText='font:600 15px monospace;padding:6px 14px';b.addEventListener('click',item[1]);bar.appendChild(b);});
-        var pos=d.createElement('span');pos.id='p';pos.style.marginLeft='auto';bar.appendChild(pos);d.body.appendChild(bar);
-        var timer=d.createElement('div');timer.id='noteTimer';timer.style.cssText='padding:10px 22px 0;color:#E58A00;font:700 28px -apple-system,Helvetica,Arial,sans-serif';d.body.appendChild(timer);
-        var text=d.createElement('div');text.id='n';text.style.padding='18px 22px';d.body.appendChild(text);
-        d.addEventListener('keydown',function(e){if(e.key==='ArrowRight')window.__nav(1);else if(e.key==='ArrowLeft')window.__nav(-1);else if(e.key===' '){e.preventDefault();window.__pp();}});
-        nwin.addEventListener('pagehide',function(){nwin=null;});pushNotes();return;
+        setupNotesWindow(nwin);return;
       }catch(e){alert('Could not open the floating notes window. Please allow picture-in-picture and try again.');return;}
     }
     nwin=window.open('','zikkyNotes','width=560,height=420');
     if(!nwin){alert('Notes could not open. Please allow pop-ups for this site and try again.');return;}
     alert('This browser does not support floating notes. The notes window may be hidden behind the presentation.');
-    nwin.document.write('<!DOCTYPE html><title>Speaker notes</title><body style="margin:0;font:22px/1.5 -apple-system,Helvetica,Arial,sans-serif;color:#14233A;background:#fff"><div style="padding:8px 14px;background:#14233A;color:#fff;font:600 15px monospace;display:flex;gap:8px;align-items:center"><button onclick="opener.__nav(-1)" style="font:600 15px monospace;padding:6px 14px">&larr; Prev</button><button onclick="opener.__pp()" style="font:600 15px monospace;padding:6px 14px">Play / Pause</button><button onclick="opener.__nav(1)" style="font:600 15px monospace;padding:6px 14px">Next &rarr;</button><span id="p" style="margin-left:auto"></span></div><div id="noteTimer" style="padding:10px 22px 0;color:#E58A00;font:700 28px -apple-system,Helvetica,Arial,sans-serif"></div><div id="n" style="padding:18px 22px"></div><script>document.onkeydown=function(e){if(e.key==="ArrowRight")opener.__nav(1);else if(e.key==="ArrowLeft")opener.__nav(-1);else if(e.key===" "){e.preventDefault();opener.__pp();}};<\/script></body>');
-    nwin.document.close();pushNotes();
+    setupNotesWindow(nwin);
   }
   document.getElementById('nbtn').addEventListener('click',toggleNotes);
   document.getElementById('fs').addEventListener('click',function(){
@@ -1851,7 +1864,7 @@ input[type=range]{accent-color:var(--amber);width:100%}
     HOOKS['s-cb2']=function(){reveal('s-cb2');var t=$('cbTs'),sm=$('cbSm'),rw=$('cbRw');t.classList.remove('sq');sm.classList.remove('on');rw.textContent='';
       at(1700,function(){typeText(rw,'Compare A (4L) vs B (5L), wants oil-free');});
       at(3200,function(){t.classList.add('sq');});at(3700,function(){sm.classList.add('on');});};
-    HOOKS['s-cb3']=function(){reveal('s-cb3');};
+    (function(){var box=document.querySelector('#s-cb3 .fu-demo'),out=$('fuDemoResponse');var replies={clean:'Shopper: Easy to clean?\nAssistant: Check the product details for cleaning instructions.',voucher:'Shopper: Any voucher?\nAssistant: Check available vouchers and promotion details.',order:'Shopper: How do I order?\nAssistant: Choose your options and continue to checkout.'};box.addEventListener('click',function(e){var b=e.target.closest('button[data-fu]');if(!b)return;box.querySelectorAll('[data-fu]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});out.style.whiteSpace='pre-line';out.textContent=replies[b.getAttribute('data-fu')];});HOOKS['s-cb3']=function(){out.textContent='Tap a suggestion to continue the conversation.';box.querySelectorAll('[data-fu]').forEach(function(x){x.setAttribute('aria-pressed','false');});reveal('s-cb3');};})();
     document.addEventListener('click',function(ev){var g=ev.target.closest&&ev.target.closest('[data-go]');if(!g)return;var el=document.getElementById(g.getAttribute('data-go')),i=slides.indexOf(el);if(i>=0)show(i);});
   })();
 
