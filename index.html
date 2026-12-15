@@ -1775,7 +1775,7 @@ input[type=range]{accent-color:var(--amber);width:100%}
   var SLIDE_MS=20000, secs=[].slice.call(document.querySelectorAll('.slide:not(.skip)')), slides=[], partOf=[];
   secs.forEach(function(sc){var n=+sc.getAttribute('data-parts')||1;for(var k=1;k<=n;k++){slides.push(sc);partOf.push(k);}});
   var N=slides.length, TN2=slides.filter(function(x){return !x.classList.contains('untimed');}).length;
-  var INTRO="Hi everyone, I'm Zikky. Thank you for your time; it's an honor to be here. I have five years of product management experience. I'm now at Monee, a fintech company that works with Shopee, an e-commerce platform. I look after credit lending products and funding across multiple regions. This is my first PechaKucha: 20 slides, 20 seconds each. I'll start with a little about me, then share three stories about AI in finance, e-commerce, and my daily life. Let me start with a quick example from my day job.";
+  var INTRO="Before we start the PechaKucha, a quick introduction. I’m Zikky. Thanks for having me. I’m a product manager at Monee, where I work on lending and funding across several markets. Today I’ll share three stories about AI in finance, e-commerce, and everyday life.";
   function curNote(){return start.classList.contains('off')?noteOf(idx):INTRO;}
   function noteOf(i){var sc=slides[i];return (partOf[i]>1?sc.getAttribute('data-notes'+partOf[i]):null)||sc.getAttribute('data-notes')||'';}
   var stage=document.getElementById('stage'), fill=document.getElementById('fill'), clock=document.getElementById('clock');
