@@ -873,6 +873,7 @@ input[type=range]{accent-color:var(--amber);width:100%}
 #s-cb1 .cb-solution-outline{position:absolute;grid-area:1 / 5 / 3 / 6;inset:6px -12px 4px -12px;z-index:3;pointer-events:none;box-sizing:border-box;border:2px dashed #BF7B24;border-radius:20px}
 #s-cb1 .cb-solution-outline span{position:absolute;top:-16px;left:17px;background:#FFF3DF;border:1px solid #F1CE9C;border-radius:99px;color:#884E09;font:700 15px/1.25 var(--display);letter-spacing:.01em;padding:6px 12px;white-space:nowrap}
 </style>
+<style>#s-chat #thDown[aria-pressed="true"]{background:#FFF0D8;border-color:#D97400;animation:buyerRate .55s ease-out both}#s-chat #thDown[aria-pressed="true"] svg{color:#C46200!important}@keyframes buyerRate{0%,100%{transform:scale(1)}40%{transform:scale(1.26)}}@media(prefers-reduced-motion:reduce){#s-chat #thDown{animation:none!important}}</style>
 </head>
 <body>
 <!-- icon library: drawn here, reused with <use> -->
@@ -998,73 +999,8 @@ input[type=range]{accent-color:var(--amber);width:100%}
  <div class="eyebrow"><span>AI in finance</span><span class="no"></span></div>
  <div class="role">My project · design in progress</div>
  <h2>The funding agent: from problem to plan</h2>
- <div style="margin:18px 0 0"><svg xmlns="http://www.w3.org/2000/svg" id="archDiagram" viewBox="0 0 1120 380" width="1120" height="380" role="img" aria-label="Confirmed funder rules and today's loan pool help the agent identify the funding problem. The agent routes to one of three strategies. The optimizer calculates a plan that passes a mandatory risk check before human approval." style="display:block;width:100%;height:auto">
-<defs>
- <marker id="arch-arrow-end" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M1 1 L6 4 L1 7" fill="none" stroke="#8D9CB0" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></marker>
- <linearGradient id="arch-panel-bg" x1="0%" y1="0%" x2="100%" y2="100%"><stop stop-color="#173150"/><stop offset="100%" stop-color="#14243D"/></linearGradient>
-</defs>
-<g font-family="IBM Plex Sans,Arial,sans-serif">
- <g fill="none" stroke="#A8B9CD" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-  <path class="arch-wire arch-stage arch-st01" d="M275 92 H300 Q313 92 313 106 V153 Q313 173 332 173 H349" marker-end="url(#arch-arrow-end)"/>
-  <path class="arch-wire arch-stage arch-st01" d="M275 252 H300 Q313 252 313 238 V194 Q313 173 332 173"/>
-  <path class="arch-wire arch-stage arch-st03" d="M749 173 H790" marker-end="url(#arch-arrow-end)"/>
- </g>
- <g class="arch-stage arch-st00">
- <rect x="1" y="27" width="274" height="130" rx="19" fill="#FFFFFF" stroke="#E0C9A3" stroke-width="1.6"/>
- <rect x="1" y="185" width="274" height="132" rx="19" fill="#FFFFFF" stroke="#BBDBDC" stroke-width="1.6"/>
- <g transform="translate(20 60)"><rect width="48" height="48" rx="12" fill="#FFF2D8"/><rect x="15" y="10" width="20" height="27" rx="3" fill="none" stroke="#A76611" stroke-width="2"/><path d="M20 18h10m-10 6h10m-10 6h6" stroke="#A76611" stroke-width="2" stroke-linecap="round"/></g>
- <g transform="translate(20 218)"><rect width="48" height="48" rx="12" fill="#E7F4F4"/><path d="M13 35h23 M17 30V22 M25 30V15 M33 30V11" fill="none" stroke="#337779" stroke-width="2.7" stroke-linecap="round"/></g>
- <text x="84" y="59" font-size="12" font-weight="700" letter-spacing="1.4" fill="#996114">CONTRACT INPUT</text>
- <text x="84" y="87" font-size="20" font-weight="700" fill="#162840">Funder contracts</text>
- <text x="84" y="112" font-size="16" fill="#50647D">PC · EC · term sheets</text>
- <text x="84" y="136" font-size="14" font-weight="600" fill="#996114">Rules → human confirms</text>
- <text x="84" y="218" font-size="12" font-weight="700" letter-spacing="1.4" fill="#377779">LIVE INPUT</text>
- <text x="84" y="246" font-size="23" font-weight="700" fill="#162840">Today’s portfolio</text>
- <text x="84" y="271" font-size="16" fill="#50647D">Eligible loans · pool data</text>
- <text x="84" y="294" font-size="16" fill="#50647D">Funder demand</text>
- </g>
- <g class="arch-stage arch-st02">
- <rect x="350" y="14" width="399" height="316" rx="24" fill="url(#arch-panel-bg)"/>
- <text x="379" y="55" font-size="13" font-weight="700" letter-spacing="2" fill="#A8D8FD">01 / AGENT</text>
- <text x="379" y="89" font-size="27" font-weight="700" fill="#FFFFFF">Identify today’s problem</text>
- <text x="379" y="119" font-size="17" fill="#C5D6E9">Compare approved rules with the live pool.</text>
- <path d="M379 141H723" stroke="#4F627B" stroke-width="1"/>
- <text id="archCaseTag" x="379" y="172" font-size="12" font-weight="700" letter-spacing="1.5" fill="#FFD790">SAMPLE DIAGNOSIS</text>
- <text id="archCase1" x="379" y="207" font-size="26" font-weight="700" fill="#FFFFFF">Two funders want the</text>
- <text id="archCase2" x="379" y="239" font-size="26" font-weight="700" fill="#FFFFFF">same eligible loans.</text>
- <text x="379" y="274" font-size="17" fill="#C5D6E9">Find a plan that respects</text>
- <text x="379" y="299" font-size="17" fill="#C5D6E9">both sets of rules.</text>
- </g>
- <g class="arch-stage arch-st03">
- <rect x="791" y="14" width="328" height="351" rx="22" fill="#FFFFFF" stroke="#BED7D9" stroke-width="1.7"/>
- <text x="813" y="51" font-size="12" font-weight="700" letter-spacing="1.6" fill="#327575">02 / STRATEGY &amp; SOLVER</text>
- <text x="813" y="82" font-size="24" font-weight="700" fill="#162840">Route to a strategy</text>
- <g>
-  <rect id="archRoute0" x="807" y="97" width="295" height="48" rx="10" fill="#F3F6FA" stroke="#D8E3ED"/>
-  <text x="823" y="116" font-size="11" font-weight="700" letter-spacing="1" fill="#516782">SCARCE LOANS</text>
-  <text x="823" y="136" font-size="17" font-weight="700" fill="#162840">Prioritise eligible loans</text>
-  <rect id="archRoute1" x="807" y="153" width="295" height="48" rx="10" fill="#F3F6FA" stroke="#D8E3ED"/>
-  <text x="823" y="172" font-size="11" font-weight="700" letter-spacing="1" fill="#516782">POOL METRIC AT RISK</text>
-  <text x="823" y="192" font-size="17" font-weight="700" fill="#162840">Rebalance the loan pool</text>
-  <rect id="archRoute2" x="807" y="209" width="295" height="48" rx="10" fill="#E9F7F4" stroke="#81C4BC"/>
-  <text x="823" y="228" font-size="11" font-weight="700" letter-spacing="1" fill="#327575">FUNDERS COMPETE</text>
-  <text x="823" y="248" font-size="17" font-weight="700" fill="#162840">Optimise jointly</text>
- </g>
- </g>
- <g class="arch-stage arch-st04">
-  <path d="M954 258v10" stroke="#A88B64" stroke-width="1.8" marker-end="url(#arch-arrow-end)"/>
-  <rect x="807" y="270" width="295" height="56" rx="11" fill="#FFF2D8" stroke="#D8AC64" stroke-width="1.7"/>
-  <path d="M827 283l8 3v7c0 5-3 8-8 11-5-3-8-6-8-11v-7z" fill="none" stroke="#996114" stroke-width="1.8" stroke-linejoin="round"/>
-  <path d="M823 294l3 3 5-6" fill="none" stroke="#996114" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="846" y="292" font-size="11" font-weight="700" letter-spacing="1.4" fill="#996114">03 / RISK CHECK</text>
-  <text x="846" y="313" font-size="16" font-weight="700" fill="#162840">Block plans that breach limits</text>
- </g>
- <g class="arch-stage arch-st05">
-  <circle cx="820" cy="345" r="5" fill="#3F8F96"/>
-  <text x="833" y="351" font-size="15" font-weight="700" fill="#162840">BD / PM approve · No auto-execution</text>
- </g>
-</g></svg></div>
- <div style="display:flex;align-items:center;gap:14px;margin-left:350px;margin-top:0">
+ <div style="margin:18px 0 0"><svg xmlns="http://www.w3.org/2000/svg" id="archDiagram" width="1120" height="365" viewBox="0 0 1120 365" role="img" aria-label="Funder documents and the live portfolio feed problem recognition. The solver chooses a strategy, then risk rules and human review gate the plan." style="display:block;width:100%;height:auto"><g font-family="IBM Plex Sans,Arial,sans-serif"><defs><marker id="arTip" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M1 1L7 4L1 7" fill="none" stroke="#7189A4" stroke-width="1.4" stroke-linecap="round"/></marker></defs><g class="arch-stage arch-st01"><path d="M224 122H248Q266 122 266 140V176H288" fill="none" stroke="#8DABC6" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arTip)"/><path d="M224 260H248Q266 260 266 242V176" fill="none" stroke="#8DABC6" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" /></g><g class="arch-stage arch-st03"><path d="M575 176H614V105H647 M614 176H647 M614 176V247H647" fill="none" stroke="#8DABC6" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arTip)"/><path d="M859 105H877V176H901 M859 247H877V176 M859 176H877" fill="none" stroke="#8DABC6" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arTip)"/></g><g class="arch-stage arch-st00"><text x="8" y="33" font-size="16" font-weight="700" fill="#526982">INPUTS</text><rect x="8" y="62" width="216" height="114" rx="14" fill="#fff" stroke="#D6E2EE" stroke-width="1.6"/><rect x="23" y="84" width="32" height="42" rx="5" fill="#FFF3DC" stroke="#E8C386" stroke-width="1.6"/><path d="M31 95H47M31 103H47M31 111H43" fill="none" stroke="#9B620E" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" /><text x="68" y="102" font-size="16" font-weight="700" fill="#14233A">Funder documents</text><text x="68" y="127" font-size="14" font-weight="600" fill="#526982">PC · EC · term sheets</text><text x="23" y="155" font-size="14" font-weight="600" fill="#9B620E">Rules confirmed by team</text><rect x="8" y="202" width="216" height="114" rx="14" fill="#fff" stroke="#D6E2EE" stroke-width="1.6"/><circle cx="31" cy="240" r="5" fill="#4EA5A3"/><circle cx="50" cy="240" r="5" fill="#94C9C4"/><circle cx="69" cy="240" r="5" fill="#4EA5A3"/><circle cx="88" cy="240" r="5" fill="#BBD7DF"/><circle cx="107" cy="240" r="5" fill="#BBD7DF"/><circle cx="31" cy="259" r="5" fill="#4EA5A3"/><circle cx="50" cy="259" r="5" fill="#94C9C4"/><circle cx="69" cy="259" r="5" fill="#4EA5A3"/><circle cx="88" cy="259" r="5" fill="#BBD7DF"/><circle cx="107" cy="259" r="5" fill="#BBD7DF"/><text x="24" y="292" font-size="13" font-weight="700" fill="#526982">Today’s loan pool + demand</text></g><g class="arch-stage arch-st02"><text x="288" y="33" font-size="16" font-weight="700" fill="#2587D4">01 / PROBLEM RECOGNITION</text><rect x="288" y="62" width="287" height="254" rx="14" fill="#172D49" stroke="none" stroke-width="1.6"/><text x="310" y="99" font-size="21" font-weight="700" fill="#fff">Rules × live portfolio</text><path d="M309 119H553" fill="none" stroke="#496D93" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" /><circle cx="398" cy="169" r="34" fill="#2D74AE"/><circle cx="449" cy="169" r="34" fill="#448F8F"/><circle cx="423" cy="169" r="15" fill="#FFD384"/><text id="archIssueVisual" x="464" y="174" font-size="13" font-weight="600" fill="#C1DEF1">Overlap</text><text id="archCaseTag" x="309" y="228" font-size="12" font-weight="700" fill="#FFD384" letter-spacing="1.1">SAMPLE DIAGNOSIS</text><text id="archCase1" x="309" y="261" font-size="21" fill="#fff" font-weight="700">Two funders want the</text><text id="archCase2" x="309" y="290" font-size="21" fill="#fff" font-weight="700">same eligible loans.</text></g><g class="arch-stage arch-st03"><text x="650" y="33" font-size="16" font-weight="700" fill="#3C8589">02 / STRATEGY &amp; SOLVER</text><rect id="archRoute0" x="652" y="77" width="207" height="56" rx="10" fill="#F3F6FA" stroke="#D8E3ED" stroke-width="1.6"/><rect x="668" y="108" width="4" height="10" rx="1" fill="#8BA7C4" stroke="none" stroke-width="1.6"/><rect x="674" y="102" width="4" height="16" rx="1" fill="#8BA7C4" stroke="none" stroke-width="1.6"/><rect x="680" y="96" width="4" height="22" rx="1" fill="#8BA7C4" stroke="none" stroke-width="1.6"/><text x="698" y="97" font-size="11" font-weight="700" fill="#526982">SCARCE LOANS</text><text x="698" y="118" font-size="17" font-weight="600" fill="#14233A">Prioritise</text><rect id="archRoute1" x="652" y="148" width="207" height="56" rx="10" fill="#F3F6FA" stroke="#D8E3ED" stroke-width="1.6"/><rect x="668" y="179" width="4" height="10" rx="1" fill="#8BA7C4" stroke="none" stroke-width="1.6"/><rect x="674" y="173" width="4" height="16" rx="1" fill="#8BA7C4" stroke="none" stroke-width="1.6"/><rect x="680" y="167" width="4" height="22" rx="1" fill="#8BA7C4" stroke="none" stroke-width="1.6"/><text x="698" y="168" font-size="11" font-weight="700" fill="#526982">POOL LIMIT AT RISK</text><text x="698" y="189" font-size="17" font-weight="600" fill="#14233A">Rebalance</text><rect id="archRoute2" x="652" y="219" width="207" height="56" rx="10" fill="#E9F7F4" stroke="#81C4BC" stroke-width="1.6"/><rect x="668" y="250" width="4" height="10" rx="1" fill="#3C8589" stroke="none" stroke-width="1.6"/><rect x="674" y="244" width="4" height="16" rx="1" fill="#3C8589" stroke="none" stroke-width="1.6"/><rect x="680" y="238" width="4" height="22" rx="1" fill="#3C8589" stroke="none" stroke-width="1.6"/><text x="698" y="239" font-size="11" font-weight="700" fill="#526982">FUNDERS COMPETE</text><text x="698" y="260" font-size="17" font-weight="600" fill="#14233A">Optimise jointly</text></g><g class="arch-stage arch-st04"><text x="904" y="33" font-size="16" font-weight="700" fill="#9B620E">03 / RISK CHECK</text><rect x="901" y="105" width="211" height="144" rx="14" fill="#FFF4E0" stroke="#E4BC77" stroke-width="1.6"/><path d="M968 142l20-8 20 8v13c0 14-9 23-20 29-11-6-20-15-20-29zM978 155l8 8 13-15" fill="none" stroke="#9B620E" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round" /><text x="930" y="213" font-size="17" font-weight="700" fill="#172D49">Block rule breaches</text></g><g class="arch-stage arch-st05"><path d="M1006 249v32" fill="none" stroke="#A38657" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arTip)"/><rect x="901" y="288" width="211" height="67" rx="14" fill="#fff" stroke="#D6E2EE" stroke-width="1.6"/><circle cx="926" cy="313" r="6" fill="#3C8589"/><text x="941" y="320" font-size="18" font-weight="600" fill="#14233A">BD / PM approval</text><text x="922" y="341" font-size="13" font-weight="600" fill="#526982">No automatic execution</text></g></g></svg></div>
+ <div style="display:flex;align-items:center;gap:14px;margin-left:288px;margin-top:0">
   <button id="arN" type="button" class="ctab" aria-pressed="false" style="background:#FFFFFF;color:#173150;border-color:#ADC2D8;box-shadow:0 2px 5px rgba(20,35,58,.08)">Try the payday example</button>
  </div>
 </section>
@@ -1137,29 +1073,7 @@ input[type=range]{accent-color:var(--amber);width:100%}
 <section class="slide" id="s-q2" data-notes="Sellers can’t be online around the clock. If a buyer asks a question and has to wait, they may move on. At Shopee, we built the Shop Chatbot to answer on the seller’s behalf, so the buyer can keep shopping.">
   <div class="eyebrow"><span>AI in e-commerce</span><span class="no"></span></div>
   <h2>When the seller is offline</h2>
-  <div style="margin-top:18px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 417" width="1120" height="417" role="img" aria-label="The same buyer question when a seller is offline versus with the Shopee Shop Chatbot. With the chatbot, the shopper can get a product answer and continue shopping." style="display:block;width:100%;height:auto">
-<g font-family="IBM Plex Sans,Arial,sans-serif">
-<rect x="306" y="4" width="508" height="66" rx="22" fill="#172D49"/>
-<text x="560" y="27" font-size="12" font-weight="700" letter-spacing="1.5" fill="#B8D6F5" text-anchor="middle">SAME BUYER QUESTION · 10:42 PM</text>
-<text x="560" y="53" font-size="23" font-weight="700" fill="#fff" text-anchor="middle">“Does this come in black?”</text>
-<path d="M560 70v17H275v17 M560 87h285v17" stroke="#9CB1C7" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="4" y="106" width="542" height="299" rx="24" fill="#FFFFFF" stroke="#D4DEE9" stroke-width="2"/>
-<rect x="574" y="106" width="542" height="299" rx="24" fill="#F0F8FE" stroke="#92C5EB" stroke-width="2"/>
-<circle cx="42" cy="147" r="9" fill="#A3ADBA"/><circle cx="613" cy="147" r="9" fill="#2A9290"/>
-<text x="63" y="154" font-size="24" font-weight="700" fill="#162840">Seller is offline</text>
-<text x="634" y="154" font-size="24" font-weight="700" fill="#162840">Shop Chatbot replies</text>
-<rect x="27" y="182" width="280" height="62" rx="17" fill="#F1F4F8"/>
-<text x="46" y="220" font-size="21" font-weight="600" fill="#5B6D83">Waiting for a reply…</text>
-<rect x="598" y="182" width="304" height="62" rx="17" fill="#DAEDFC"/>
-<text x="617" y="220" font-size="21" font-weight="600" fill="#173A60">Yes, black is available.</text>
-<text x="28" y="280" font-size="16" fill="#5B6D83">Sellers can’t be online around the clock.</text>
-<text x="598" y="280" font-size="16" fill="#4E657D">Answers on the seller’s behalf.</text>
-<path d="M28 301H521 M598 301H1091" stroke="#D9E4EE" stroke-width="1.4"/>
-<text x="28" y="340" font-size="24" font-weight="700" fill="#5B436C">The buyer may move on.</text>
-<text x="598" y="340" font-size="24" font-weight="700" fill="#21586D">The buyer can keep shopping.</text>
-<rect x="598" y="355" width="118" height="31" rx="15" fill="#E1EFFB"/><text x="657" y="375" text-anchor="middle" font-weight="700" font-size="13" fill="#225988">PRODUCT Q&amp;A</text>
-<rect x="729" y="355" width="121" height="31" rx="15" fill="#E4F4F1"/><text x="789" y="375" text-anchor="middle" font-weight="700" font-size="13" fill="#347578">SALES GUIDING</text>
-</g></svg></div>
+  <div style="margin-top:18px"><svg xmlns="http://www.w3.org/2000/svg" id="sellerFlow" width="1120" height="391" viewBox="0 0 1120 391" role="img" aria-label="A buyer asks after hours. Without the chatbot the seller is offline. Shop Chatbot can reply on behalf of the seller so the buyer can keep shopping." style="display:block;width:100%;height:auto"><g font-family="IBM Plex Sans,Arial,sans-serif"><defs><marker id="shopTip" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M1 1L7 4L1 7" fill="none" stroke="#7189A4" stroke-width="1.4" stroke-linecap="round"/></marker></defs><path d="M271 189H307Q333 189 333 163V102H385 M333 163V290H385" fill="none" stroke="#8DABC6" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#shopTip)"/><rect x="7" y="99" width="264" height="179" rx="22" fill="#fff" stroke="#D6E2EE" stroke-width="1.6"/><circle cx="43" cy="130" r="16" fill="#2587D4"/><circle cx="43" cy="126" r="5" fill="#fff"/><path d="M35 138Q43 128 51 138" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" /><text x="68" y="135" font-size="16" font-weight="700" fill="#2587D4">BUYER · 10:42 PM</text><text x="25" y="194" font-size="25" font-weight="700" fill="#172D49">“Does this come</text><text x="25" y="225" font-size="25" font-weight="700" fill="#172D49">in black?”</text><rect x="385" y="41" width="285" height="133" rx="19" fill="#F8FAFC" stroke="#D6E2EE" stroke-width="1.6"/><circle cx="410" cy="67" r="6" fill="#A3AFBE"/><text x="426" y="73" font-size="17" font-weight="700" fill="#526982">Without the chatbot</text><text x="408" y="111" font-size="18" font-weight="700" fill="#172D49">Seller offline · No reply</text><text x="408" y="144" font-size="16" font-weight="600" fill="#526982">Buyer may move on</text><rect x="385" y="204" width="296" height="174" rx="19" fill="#fff" stroke="#91C5EF" stroke-width="1.6"/><rect x="385" y="204" width="296" height="43" rx="13" fill="#172D49" stroke="none" stroke-width="1.6"/><circle cx="408" cy="225" r="8" fill="#5FC2B9"/><text x="426" y="231" font-size="18" font-weight="700" fill="#fff">Shop Chatbot</text><rect x="428" y="261" width="231" height="36" rx="13" fill="#2587D4" stroke="none" stroke-width="1.6"/><text x="445" y="284" font-size="15" font-weight="600" fill="#fff">Does this come in black?</text><circle cx="413" cy="329" r="13" fill="#3C8589"/><rect x="405" y="324" width="16" height="10" rx="3" fill="#fff" stroke="none" stroke-width="1.6"/><circle cx="410" cy="329" r="1.5" fill="#3C8589"/><circle cx="416" cy="329" r="1.5" fill="#3C8589"/><rect x="434" y="309" width="208" height="40" rx="14" fill="#E9F2FD" stroke="none" stroke-width="1.6"/><text x="447" y="335" font-size="16" font-weight="700" fill="#172D49">Yes, black is available.</text><path d="M681 292H748" fill="none" stroke="#8DABC6" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#shopTip)"/><rect x="748" y="209" width="365" height="154" rx="20" fill="#EAF7F5" stroke="#A8D2D2" stroke-width="1.6"/><text x="772" y="244" font-size="14" font-weight="700" fill="#3C8589">ON THE SELLER’S BEHALF</text><text x="772" y="281" font-size="24" font-weight="700" fill="#172D49">Buyer can keep shopping</text><rect x="772" y="304" width="133" height="32" rx="16" fill="#fff" stroke="#C8E0E0" stroke-width="1.6"/><rect x="913" y="304" width="147" height="32" rx="16" fill="#fff" stroke="#C8E0E0" stroke-width="1.6"/><text x="784" y="325" font-size="15" font-weight="700" fill="#526982">Product Q&amp;A</text><text x="927" y="325" font-size="15" font-weight="700" fill="#526982">Sales Guiding</text></g></svg></div>
 </section>
 <section class="slide" id="s-cb1" data-notes="When I joined, we were moving from traditional NLU to an LLM. The chatbot has two layers. The first identifies what the shopper is asking. I worked on the second: how to answer. I expanded the knowledge base and designed Product Q&amp;A and Sales Guiding.">
   <div class="eyebrow"><span>AI in e-commerce</span><span class="no"></span></div>
@@ -1199,7 +1113,7 @@ input[type=range]{accent-color:var(--amber);width:100%}
     <div style="display:flex;flex-direction:column;gap:10px;flex:1;min-width:0">
       <div class="card" style="flex:none;flex-direction:row;align-items:center;gap:16px;padding:12px 18px">
         <svg id="face" viewBox="0 0 120 120" width="96" height="96" style="flex:none"><g id="steam" opacity="0"><circle class="puff" cx="26" cy="22" r="7" fill="#C9D3E3"/><circle class="puff" cx="94" cy="22" r="7" fill="#C9D3E3" style="animation-delay:.4s"/></g><circle id="head" cx="60" cy="68" r="42" fill="#FFD166" stroke="#14233A" stroke-width="3"/><circle cx="43" cy="64" r="5" fill="#14233A"/><circle cx="77" cy="64" r="5" fill="#14233A"/><path id="brL" d="M33 52L53 52" stroke="#14233A" stroke-width="4" stroke-linecap="round"/><path id="brR" d="M87 52L67 52" stroke="#14233A" stroke-width="4" stroke-linecap="round"/><path id="mouth" d="M46 92L74 92" fill="none" stroke="#14233A" stroke-width="4" stroke-linecap="round"/><circle id="chL" cx="33" cy="80" r="7" fill="#FF8A80" opacity="0"/><circle id="chR" cx="87" cy="80" r="7" fill="#FF8A80" opacity="0"/></svg>
-        <div style="display:flex;flex-direction:column;gap:6px"><div class="tag" style="font:500 15px var(--mono);letter-spacing:.08em;color:var(--mute)">THE SHOPPER · TURNS <b id="turns" style="color:var(--text)">0</b></div><div style="display:flex;gap:8px"><button class="btn" id="thUp" type="button" style="padding:6px 12px"><svg width="22" height="22" style="color:#3F8F96;vertical-align:middle"><use href="#i-thumb"/></svg></button><button class="btn" id="thDown" type="button" style="padding:6px 12px"><svg width="22" height="22" style="color:#5B6B82;vertical-align:middle;transform:rotate(180deg)"><use href="#i-thumb"/></svg></button><span id="rated" class="hint" style="align-self:center"></span></div></div></div>
+        <div style="display:flex;flex-direction:column;gap:6px"><div class="tag" style="font:500 15px var(--mono);letter-spacing:.08em;color:var(--mute)">THE BUYER · TURNS <b id="turns" style="color:var(--text)">0</b></div><div style="display:flex;gap:8px"><button class="btn" id="thUp" type="button" style="padding:6px 12px"><svg width="22" height="22" style="color:#3F8F96;vertical-align:middle"><use href="#i-thumb"/></svg></button><button class="btn" id="thDown" type="button" aria-label="Thumbs down" aria-pressed="false" style="padding:6px 12px"><svg width="22" height="22" style="color:#5B6B82;vertical-align:middle;transform:rotate(180deg)"><use href="#i-thumb"/></svg></button><span id="rated" class="hint" style="align-self:center"></span></div></div></div>
       <div class="card" style="flex:none;padding:12px 18px"><span class="tag mint">Query rewrite</span><div id="rw" style="font-size:18px;line-height:1.35;min-height:50px;color:var(--mute)">Each question is rewritten with context</div></div>
       <div class="card" style="flex:1;padding:12px 18px"><span class="tag sky">Long memory</span>
         <div class="ctl">Raw history<div class="gauge"><i id="gRaw" style="background:var(--sky)"></i></div></div>
@@ -1209,7 +1123,7 @@ input[type=range]{accent-color:var(--amber);width:100%}
   </div>
 </section>
 
-<section class="slide" id="s-cb2" data-notes="There's another challenge: shoppers can write long messages. Rather than keeping every word, we rewrite the message into a shorter instruction for memory. That helps preserve the useful context for later questions while using fewer tokens.">
+<section class="slide" id="s-cb2" data-notes="There's another challenge: buyers can write long messages. Rather than keeping every word, we rewrite the message into a shorter instruction for memory. That helps preserve the useful context for later questions while using fewer tokens.">
   <div class="eyebrow"><span>AI in e-commerce</span><span class="no"></span></div><div class="role rv" data-d="300">My role: designed memory and query rewrite</div>
   
   <h2>Better experience, not only better answers</h2>
@@ -1219,21 +1133,20 @@ input[type=range]{accent-color:var(--amber);width:100%}
         <div class="cbub u rv" data-d="300">Hi, I am looking at two air fryers, a 4L one and a 5L one. I try to cook with less oil, so which one is better for me, and does it have an oil-free mode?</div>
         <div class="cbrw rv" data-d="1500"><span id="cbRw"></span></div>
         <div class="cbub b rv" data-d="3600">Model B (5L) has an oil-free mode. It suits you.</div>
-        <div class="cbfu rv" data-d="4400"><small>Guess you want to ask</small><div><span class="cbtn2 rv" data-d="4600">Is it easy to clean?</span><span class="cbtn2 rv" data-d="4900">Any voucher for it?</span><span class="cbtn2 rv" data-d="5200">Place the order</span></div></div>
       </div></div>
     <div class="cbx rv" data-d="500" style="flex:1;border-top:5px solid var(--sky)"><h3>Memory</h3><div class="cbts" id="cbTs"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="cbsum" id="cbSm">Compare A (4L) vs B (5L) · wants oil-free</div><p>A short instruction is saved, not the raw text. Less context, fewer tokens.</p></div>
   </div>
 </section>
 
-<section class="slide" id="s-fu0" data-notes="Memory helped the bot understand follow-ups, but would shoppers actually keep asking? Most chats stopped after one or two questions. Some shoppers may still have unspoken concerns, so we looked for ways to help the conversation continue.">
+<section class="slide" id="s-fu0" data-notes="Memory helped the bot understand buyers over a longer conversation. But when I looked at the data, most chats ended after one or two questions. If buyers don't keep talking, the bot gets fewer chances to help.">
   <div class="eyebrow"><span>AI in e-commerce</span><span class="no"></span></div>
   <div class="role rv" data-d="300">My role: pulled the data, framed the problem</div>
-  <h2>Most shoppers ask only once or twice, then leave</h2>
+  <h2>Most chats end after one or two questions</h2>
   <div class="row" style="gap:20px;align-items:stretch">
     <div class="card" style="flex:1.3"><span class="tag amber">Questions asked per chat</span><svg viewBox="0 0 520 320" style="width:100%;flex:1;display:block"><path d="M40 270H500" stroke="#C9D3E0" stroke-width="2"/><rect class="fub" data-h="0" x="60" y="40" width="56" height="230" rx="8" fill="#E58A00" style="transform:scaleY(0)"/><text x="88" y="298" text-anchor="middle" fill="#5B6B82" font-family="IBM Plex Mono,monospace" font-size="18" font-weight="700">1</text><rect class="fub" data-h="1" x="140" y="120" width="56" height="150" rx="8" fill="#E58A00" style="transform:scaleY(0)"/><text x="168" y="298" text-anchor="middle" fill="#5B6B82" font-family="IBM Plex Mono,monospace" font-size="18" font-weight="700">2</text><rect class="fub" data-h="2" x="220" y="230" width="56" height="40" rx="8" fill="#C9D3E0" style="transform:scaleY(0)"/><text x="248" y="298" text-anchor="middle" fill="#5B6B82" font-family="IBM Plex Mono,monospace" font-size="18" font-weight="700">3</text><rect class="fub" data-h="3" x="300" y="248" width="56" height="22" rx="8" fill="#C9D3E0" style="transform:scaleY(0)"/><text x="328" y="298" text-anchor="middle" fill="#5B6B82" font-family="IBM Plex Mono,monospace" font-size="18" font-weight="700">4</text><rect class="fub" data-h="4" x="380" y="256" width="56" height="14" rx="8" fill="#C9D3E0" style="transform:scaleY(0)"/><text x="408" y="298" text-anchor="middle" fill="#5B6B82" font-family="IBM Plex Mono,monospace" font-size="18" font-weight="700">5</text><rect class="fub" data-h="5" x="460" y="262" width="56" height="8" rx="8" fill="#C9D3E0" style="transform:scaleY(0)"/><text x="488" y="298" text-anchor="middle" fill="#5B6B82" font-family="IBM Plex Mono,monospace" font-size="18" font-weight="700">6+</text><text x="260" y="316" text-anchor="middle" fill="#5B6B82" font-family="IBM Plex Mono,monospace" font-size="16">questions in one chat</text></svg></div>
     <div style="flex:1;display:flex;flex-direction:column;gap:16px;justify-content:center">
       <div class="card rv" data-d="2200" style="flex:none;background:#fff;border-top:4px solid var(--amber)"><span class="tag amber">What I saw</span><h3 style="margin:0">Most chats stop after 1 to 2 questions</h3></div>
-      <div class="card rv" data-d="3000" style="flex:none;background:#fff;border-top:4px solid var(--sky)"><span class="tag sky">What it means</span><h3 style="margin:0">They did not get what they needed, and gave up</h3></div>
+      <div class="card rv" data-d="3000" style="flex:none;background:#fff;border-top:4px solid var(--sky)"><span class="tag sky">What it means</span><h3 style="margin:0">Fewer turns, fewer chances to help</h3></div>
     </div>
   </div>
 </section>
@@ -1849,7 +1762,7 @@ input[type=range]{accent-color:var(--amber);width:100%}
   function goStart(){setPlaying(false);closePop();show(0);start.classList.remove('off');notes.textContent=INTRO;pushNotes();storyPaint();}
   var SD=[];
   (function(){
-    var NAME={'s-hook':'Whose money is in every loan','s-banks':'Every funder speaks differently','s-g1':'Funders compete','s-g2':'Assets run short','s-g3':'Quality decays','s-fu0':'Users stop early','s-owned':'The big idea','s-gates':'The pool problem','s-arch':'Define the problem before solving it','s-q2':'When the seller is offline','s-bridge':'Answered is not resolved','s-cb1':'NLU to LLM','s-chat':'It was forgotten','s-cb2':'Rewrite and memory','s-cb3':'The next question','s-shopee':'What moved','s-diff':'Do differently today','s-ledger':'Ledger Shortcut','s-tarot':'Tarot','s-stock':'Stock bot','s-close':'Thank you'};
+    var NAME={'s-hook':'Whose money is in every loan','s-banks':'Every funder speaks differently','s-g1':'Funders compete','s-g2':'Assets run short','s-g3':'Quality decays','s-fu0':'Users stop early','s-owned':'The big idea','s-gates':'The pool problem','s-arch':'The funding agent: from problem to plan','s-q2':'When the seller is offline','s-bridge':'Answered is not resolved','s-cb1':'NLU to LLM','s-chat':'It was forgotten','s-cb2':'Rewrite and memory','s-cb3':'The next question','s-shopee':'What moved','s-diff':'Do differently today','s-ledger':'Ledger Shortcut','s-tarot':'Tarot','s-stock':'Stock bot','s-close':'Thank you'};
     var SNAP=['Funding','AI','Team and life'];
     var GROUPS=[['Hook',[['s-hook']]],['3 things about me',[['s-snap']]],['AI in finance',[['s-banks','s-g1','s-g2','s-g3','s-arch']]],['AI in e-commerce',[['s-q2','s-cb1','s-bridge','s-chat','s-cb2','s-fu0','s-cb3','s-shopee']]],['AI in my daily life',[['s-ledger','s-tarot','s-stock']]],['Q&A',[['s-close']]]];
     var box=document.getElementById('story');
@@ -2041,10 +1954,6 @@ input[type=range]{accent-color:var(--amber);width:100%}
   /* 14: chatbot, lost "it" vs long memory and follow-up prediction */
   var CH={mode:'before',turn:0,stage:0,busy:false};
   var CH0=['Compare Item A with Item B for oily skin','Item A is oil-free and suits oily skin. Item B is richer, better for dry skin.'];
-  var CHS=[
-    [['Is it oil-free?','Is Item A oil-free?','Yes. Item A is oil-free.'],['Show its reviews','Show reviews of Item A from oily-skin shoppers','Top review: light, and no shine after four hours.'],['Any voucher for it?','Any voucher for Item A?','Yes, a 10% voucher applies to Item A.']],
-    [['How much is it?','How much is Item A compared with Item B?','Item A costs a little more than Item B.'],['Does it clog pores?','Does Item A clog pores on oily skin?','Reviewers say no. It is labeled non-comedogenic.'],['Add it to cart','Add Item A to the cart','Added. Want me to check vouchers?']],
-    [['Apply the voucher','Apply the best voucher to Item A','Applied. You save 10%.'],['When will it arrive?','When will Item A arrive?','The delivery date shows at checkout.'],['Anything similar?','Show items similar to Item A for oily skin','Three similar oil-free picks. Item B is not one of them.']]];
   var FACE={neutral:{bl:'M33 52L53 52',br:'M87 52L67 52',m:'M46 92L74 92',head:'#FFD166',ch:0,st:0},angry:{bl:'M31 44L53 56',br:'M89 44L67 56',m:'M42 96Q60 80 78 96',head:'#FF9E8F',ch:1,st:1},happy:{bl:'M33 52L53 50',br:'M87 52L67 50',m:'M40 86Q60 104 80 86',head:'#FFD166',ch:0,st:0}};
   function setFace(k){var f=FACE[k];$('brL').setAttribute('d',f.bl);$('brR').setAttribute('d',f.br);$('mouth').setAttribute('d',f.m);$('head').setAttribute('fill',f.head);$('chL').setAttribute('opacity',f.ch);$('chR').setAttribute('opacity',f.ch);$('steam').setAttribute('opacity',f.st);$('face').setAttribute('class',k==='angry'?'angry':'');}
   function chGauge(raw,mem){$('gRaw').style.width=raw+'%';$('gMem').style.width=mem+'%';}
@@ -2064,34 +1973,28 @@ input[type=range]{accent-color:var(--amber);width:100%}
       if(CH.mode==='after'){chGauge([0,18,38,60,88][Math.min(CH.turn,4)],0);if(CH.turn>=2)setFace('happy');}
       CH.busy=false;done();});});
   }
-  function chNext(){
-    if(CH.mode==='before'){
-      if(CH.turn===1){at(900,function(){chTurn('Is it oil-free?',null,'Sorry, which item are you referring to?',function(){setFace('angry');at(700,function(){$('thDown').click();});mk('div','hint','The bot lost “it”. Chat over.',$('fu'));});});}
-      return;}
-    if(CH.stage>=3){chCompress();return;}
-    mk('div','hint','Try asking',$('fu'));
-    CHS[CH.stage].forEach(function(c){var bt=mk('button','fup',c[0],$('fu'));bt.type='button';bt.addEventListener('click',function(){if(CH.busy)return;CH.stage++;chTurn(c[0],c[1],c[2],chNext);});});
+  function chStart(m,done){
+    clearAt();chReset(m);$('thDown').setAttribute('aria-pressed','false');
+    at(300,function(){chTurn(CH0[0],null,CH0[1],function(){
+      at(480,function(){
+        var q='Is it oil-free?';
+        if(m==='after'){chTurn(q,'Is Item A oil-free?','Yes. Item A is oil-free.',function(){chGauge(38,17);mk('span','chip rise','Item A · oily skin',$('memchips'));if(done)done();});}
+        else chTurn(q,null,'Sorry, which item are you referring to?',function(){
+          mk('div','bubble b rise','Please send the product name again.',$('chat'));
+          at(800,function(){$('thDown').click();mk('div','hint','Context lost · Buyer has to repeat it',$('fu'));if(done)done();});
+        });
+      });
+    });});
   }
-  function chCompress(){
-    $('fu').innerHTML='';mk('div','hint','History compressed: 4 turns kept as 4 facts',$('fu'));
-    chGauge(24,24);['oily skin','A vs B','A is the pick','price-aware'].forEach(function(t,i){at(i*250,function(){mk('span','chip rise',t,$('memchips'));});});
-  }
-  function chStart(m){clearAt();chReset(m);at(400,function(){chTurn(CH0[0],null,CH0[1],chNext);});}
   [].forEach.call($('chatseg').children,function(b){b.addEventListener('click',function(){chStart(b.getAttribute('data-m'));});});
-  $('thDown').addEventListener('click',function(){setFace('angry');$('rated').textContent='Thumbs down sent';$('rated').style.color='#E58A00';
+  $('thDown').addEventListener('click',function(){$('thDown').setAttribute('aria-pressed','true');setFace('angry');$('rated').textContent='Thumbs down sent';$('rated').style.color='#E58A00';
     var ch=$('chat');if(ch.querySelector('.rx'))return;var rx=mk('div','rx rise',null,ch);rx.style.cssText='align-self:flex-start;display:flex;align-items:center;gap:8px;margin:2px 0 0 6px';
     var tb=mk('span',null,null,rx);tb.style.cssText='display:inline-flex;padding:6px 10px;border-radius:999px;border:2px solid #D3DCEA;background:#fff;transition:all .25s;transform:scale(1)';tb.innerHTML='<svg width="22" height="22" style="color:#5B6B82;transform:rotate(180deg)"><use href="#i-thumb"/></svg>';
     var lb=mk('span',null,'',rx);lb.style.cssText='font:600 14px var(--body);color:#5B6B82';
     at(500,function(){tb.style.transform='scale(1.3)';tb.style.background='#FFF1D6';tb.style.borderColor='#E58A00';tb.firstChild.style.color='#E58A00';lb.textContent='Not helpful';});
     at(850,function(){tb.style.transform='scale(1)';});});
   $('thUp').addEventListener('click',function(){setFace('happy');$('rated').textContent='Thumbs up sent';$('rated').style.color='#12906f';});
-  HOOKS['s-chat']=function(){
-    chStart('before');
-    at(4500,function(){chStart('after');
-      at(2000,function(){if(CH.stage===0&&!CH.busy){var f=$('fu').querySelector('.fup');if(f)f.click();}});
-      at(3600,function(){if(CH.stage===1&&!CH.busy){var f=$('fu').querySelector('.fup');if(f)f.click();}});
-      at(5000,function(){if(CH.stage===2&&!CH.busy){var f=$('fu').querySelector('.fup');if(f)f.click();}});});
-  };
+  HOOKS['s-chat']=function(){chStart('before',function(){at(2200,function(){chStart('after');});});};
 
   /* 17: tarot: ask a question, draw three cards, own notes by scenario */
   var TC=[
@@ -2309,6 +2212,7 @@ input[type=range]{accent-color:var(--amber);width:100%}
     function paintExample(){
       btn.setAttribute('aria-pressed',String(activeExample));
       btn.textContent=activeExample?'Back to competition example':'Try the payday example';
+      $('archIssueVisual').textContent=activeExample?'Shortfall':'Overlap';
       tag.textContent=activeExample?'PAYDAY STRESS CASE':'SAMPLE DIAGNOSIS';
       line1.textContent=activeExample?'After payday, the pool':'Two funders want the';
       line2.textContent=activeExample?'can’t meet both requests.':'same eligible loans.';
