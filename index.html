@@ -974,11 +974,11 @@ input[type=range]{accent-color:var(--amber);width:100%}
   <div class="scene"><svg id="funnel" viewBox="0 0 1120 380" preserveAspectRatio="xMidYMid meet"></svg></div>
   <div class="chips" style="justify-content:center"><button type="button" class="ctab on" id="gvA">Assets run short</button><button type="button" class="ctab" id="gvB">Funders compete for the same loans</button><button type="button" class="ctab" id="gvC">Pool quality decays over time</button></div>
 </section>
-<section class="slide" id="s-arch" data-notes="Before we can allocate anything, we need to know what problem we're solving. I'm designing an agent to read funder documents, flag clauses for review, and compare approved rules with today's loan pool. It identifies what’s at risk. Then the optimizer calculates a plan, and our team reviews it.">
+<section class="slide" id="s-arch" data-notes="I'm designing two layers. The first reads funder documents, flags rules for confirmation, and checks today's portfolio. The second picks a strategy to test: prioritise scarce loans, rebalance the pool, or allocate jointly. The optimizer calculates a plan, and our team makes the final call.">
  <div class="eyebrow"><span>AI in finance</span><span class="no"></span></div>
  <div class="role">My project · design in progress</div>
- <h2>Define the problem before solving it</h2>
- <div style="margin:18px 0 0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 345" width="1120" height="345" role="img" aria-label="Confirmed funder rules and today's loan pool help the agent identify the funding problem. The optimizer calculates a plan for the team to approve." style="display:block;width:100%;height:auto">
+ <h2>The funding agent: from problem to plan</h2>
+ <div style="margin:18px 0 0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 345" width="1120" height="345" role="img" aria-label="Confirmed funder rules and today's loan pool help the agent identify the funding problem. The agent routes to one of three strategies. The optimizer calculates a plan for the team to approve." style="display:block;width:100%;height:auto">
 <defs>
  <marker id="arch-arrow-end" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M1 1 L6 4 L1 7" fill="none" stroke="#8D9CB0" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></marker>
  <linearGradient id="arch-panel-bg" x1="0%" y1="0%" x2="100%" y2="100%"><stop stop-color="#173150"/><stop offset="100%" stop-color="#14243D"/></linearGradient>
@@ -987,7 +987,7 @@ input[type=range]{accent-color:var(--amber);width:100%}
  <g fill="none" stroke="#A8B9CD" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
   <path d="M275 92 H300 Q313 92 313 106 V153 Q313 173 332 173 H349" marker-end="url(#arch-arrow-end)"/>
   <path d="M275 252 H300 Q313 252 313 238 V194 Q313 173 332 173"/>
-  <path d="M793 173 H846" marker-end="url(#arch-arrow-end)"/>
+  <path d="M749 173 H790" marker-end="url(#arch-arrow-end)"/>
  </g>
  <rect x="1" y="27" width="274" height="130" rx="19" fill="#FFFFFF" stroke="#E0C9A3" stroke-width="1.6"/>
  <rect x="1" y="185" width="274" height="132" rx="19" fill="#FFFFFF" stroke="#BBDBDC" stroke-width="1.6"/>
@@ -1001,23 +1001,32 @@ input[type=range]{accent-color:var(--amber);width:100%}
  <text x="84" y="246" font-size="23" font-weight="700" fill="#162840">Today’s portfolio</text>
  <text x="84" y="271" font-size="16" fill="#50647D">Eligible loans · pool data</text>
  <text x="84" y="294" font-size="16" fill="#50647D">Funder demand</text>
- <rect x="350" y="14" width="443" height="316" rx="24" fill="url(#arch-panel-bg)"/>
+ <rect x="350" y="14" width="399" height="316" rx="24" fill="url(#arch-panel-bg)"/>
  <text x="379" y="55" font-size="13" font-weight="700" letter-spacing="2" fill="#A8D8FD">01 / AGENT</text>
  <text x="379" y="89" font-size="27" font-weight="700" fill="#FFFFFF">Identify today’s problem</text>
  <text x="379" y="119" font-size="17" fill="#C5D6E9">Compare approved rules with the live pool.</text>
- <path d="M379 141H764" stroke="#4F627B" stroke-width="1"/>
- <text id="archCaseTag" x="379" y="172" font-size="12" font-weight="700" letter-spacing="1.5" fill="#FFD790">ILLUSTRATIVE CASE</text>
- <text id="archCase1" x="379" y="207" font-size="26" font-weight="700" fill="#FFFFFF">Two funders. Not enough</text>
- <text id="archCase2" x="379" y="239" font-size="26" font-weight="700" fill="#FFFFFF">eligible loans for both.</text>
- <text x="379" y="274" font-size="17" fill="#C5D6E9">Which loans can each funder take</text>
- <text x="379" y="299" font-size="17" fill="#C5D6E9">without breaking either set of rules?</text>
- <rect x="847" y="69" width="272" height="210" rx="20" fill="#FFFFFF" stroke="#BDDBDC" stroke-width="1.7"/>
- <text x="870" y="109" font-size="13" font-weight="700" letter-spacing="1.4" fill="#327575">02 / OPTIMIZER</text>
- <text x="870" y="144" font-size="25" font-weight="700" fill="#162840">Calculate a plan</text>
- <text x="870" y="174" font-size="16" fill="#50647D">Approved rules + objective</text>
- <path d="M870 196H1093" stroke="#DDE7EC" stroke-width="1.2"/>
- <text x="870" y="228" font-size="19" font-weight="700" fill="#162840">Team reviews</text>
- <text x="870" y="253" font-size="16" fill="#50647D">No automatic execution</text>
+ <path d="M379 141H723" stroke="#4F627B" stroke-width="1"/>
+ <text id="archCaseTag" x="379" y="172" font-size="12" font-weight="700" letter-spacing="1.5" fill="#FFD790">SAMPLE DIAGNOSIS</text>
+ <text id="archCase1" x="379" y="207" font-size="26" font-weight="700" fill="#FFFFFF">Two funders want the</text>
+ <text id="archCase2" x="379" y="239" font-size="26" font-weight="700" fill="#FFFFFF">same eligible loans.</text>
+ <text x="379" y="274" font-size="17" fill="#C5D6E9">Find a plan that respects</text>
+ <text x="379" y="299" font-size="17" fill="#C5D6E9">both sets of rules.</text>
+ <rect x="791" y="14" width="328" height="316" rx="22" fill="#FFFFFF" stroke="#BED7D9" stroke-width="1.7"/>
+ <text x="813" y="51" font-size="12" font-weight="700" letter-spacing="1.6" fill="#327575">02 / STRATEGY &amp; SOLVER</text>
+ <text x="813" y="82" font-size="24" font-weight="700" fill="#162840">Route to a strategy</text>
+ <g>
+  <rect id="archRoute0" x="807" y="97" width="295" height="48" rx="10" fill="#F3F6FA" stroke="#D8E3ED"/>
+  <text x="823" y="116" font-size="11" font-weight="700" letter-spacing="1" fill="#516782">SCARCE LOANS</text>
+  <text x="823" y="136" font-size="17" font-weight="700" fill="#162840">Prioritise eligible loans</text>
+  <rect id="archRoute1" x="807" y="153" width="295" height="48" rx="10" fill="#F3F6FA" stroke="#D8E3ED"/>
+  <text x="823" y="172" font-size="11" font-weight="700" letter-spacing="1" fill="#516782">POOL METRIC AT RISK</text>
+  <text x="823" y="192" font-size="17" font-weight="700" fill="#162840">Rebalance the loan pool</text>
+  <rect id="archRoute2" x="807" y="209" width="295" height="48" rx="10" fill="#E9F7F4" stroke="#81C4BC"/>
+  <text x="823" y="228" font-size="11" font-weight="700" letter-spacing="1" fill="#327575">FUNDERS COMPETE</text>
+  <text x="823" y="248" font-size="17" font-weight="700" fill="#162840">Optimise jointly</text>
+ </g>
+ <text x="813" y="286" font-size="15" font-weight="700" fill="#162840">Solver calculates · BD / PM approve</text>
+ <text x="813" y="309" font-size="14" fill="#50647D">No automatic execution</text>
 </g></svg></div>
  <div style="display:flex;align-items:center;gap:14px;margin-left:350px;margin-top:0">
   <button id="arN" type="button" class="ctab" aria-pressed="false" style="background:#FFFFFF;color:#173150;border-color:#ADC2D8;box-shadow:0 2px 5px rgba(20,35,58,.08)">Try the payday example</button>
@@ -2246,10 +2255,15 @@ input[type=range]{accent-color:var(--amber);width:100%}
     var activeExample = false;
     function paintExample(){
       btn.setAttribute('aria-pressed',String(activeExample));
-      btn.textContent=activeExample?'Back to overview':'Try the payday example';
-      tag.textContent=activeExample?'PAYDAY STRESS CASE':'ILLUSTRATIVE CASE';
-      line1.textContent=activeExample?'After payday, the pool':'Two funders. Not enough';
-      line2.textContent=activeExample?'can’t meet both requests.':'eligible loans for both.';
+      btn.textContent=activeExample?'Back to competition example':'Try the payday example';
+      tag.textContent=activeExample?'PAYDAY STRESS CASE':'SAMPLE DIAGNOSIS';
+      line1.textContent=activeExample?'After payday, the pool':'Two funders want the';
+      line2.textContent=activeExample?'can’t meet both requests.':'same eligible loans.';
+      [0,1,2].forEach(function(k){
+        var selected=k===(activeExample?0:2), route=$('archRoute'+k);
+        route.setAttribute('fill', selected?'#E9F7F4':'#F3F6FA');
+        route.setAttribute('stroke', selected?'#81C4BC':'#D8E3ED');
+      });
     }
     btn.onclick=function(){activeExample=!activeExample;paintExample();};
     HOOKS['s-arch']=function(){activeExample=false;paintExample();};
