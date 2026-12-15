@@ -1145,7 +1145,7 @@ input[type=range]{accent-color:var(--amber);width:100%}
     <div class="cbm rv" data-d="4400" data-pop="cbm2" style="grid-row:2;grid-column:5;border-left-color:var(--sky)"><h4>Sales guiding</h4><div class="cbc"><span class="k rv" data-d="4900">Promo and voucher APIs</span><span class="g rv" data-d="5200">Selling points KB, built with ops</span><span class="rv" data-d="5600">Product recommendation</span><span class="rv" data-d="5900">Product intro</span><span class="rv" data-d="6200">Promo recommendation</span></div></div>
   </div>
 </section>
-<section class="slide" id="s-bridge" data-notes="That improved what the bot could answer. But look at this return question: it replies without knowing which item the buyer means. So the buyer still doesn’t know whether they can return it. We needed two things: memory to keep the context, and suggestions to help buyers ask what’s still unanswered.">
+<section class="slide" id="s-bridge" data-notes="But replying isn’t the same as solving the problem. Sometimes the bot repeats a generic answer and the buyer still doesn’t know what to do. So we gave it two things: memory to keep track of the conversation, and suggestions to help buyers ask what’s still unanswered.">
   <div class="eyebrow"><span>AI in e-commerce</span><span class="no"></span></div>
   <h2>Answered is not resolved</h2>
   <div class="row" style="align-items:center;gap:40px">
@@ -1158,10 +1158,10 @@ input[type=range]{accent-color:var(--amber);width:100%}
 </section>
 
 
-<section class="slide" id="s-chat" data-notes="The first feature was memory. Imagine a buyer asks, 'Is it oil-free?' Without memory, the bot has to ask which item they mean. With memory, it remembers we were talking about Item A and can answer the same question.">
+<section class="slide" id="s-chat" data-notes="Imagine you’re the buyer. You’ve already told the bot you’re asking about Item A. Then it asks you which item you mean. Wouldn’t that be frustrating? That’s why we added memory: so the bot can keep track without making you repeat yourself.">
   <div class="eyebrow"><span>AI in e-commerce</span><span class="no"></span></div><div class="role rv" data-d="300">My role: designed conversation memory</div>
   <h2>The chatbot forgot what “it” meant</h2>
-  <div style="display:flex;gap:16px;align-items:center"><div class="seg" id="chatseg"><button type="button" class="on" data-m="before">Before</button><button type="button" data-m="after">After: long memory</button></div></div>
+  <div style="display:flex;gap:16px;align-items:center"><div id="chatseg"><button type="button" class="btn" data-m="before">Replay chat</button></div></div>
   <div class="row" style="gap:18px">
     <div class="phone" style="flex:0 0 330px;align-self:stretch;justify-content:flex-start;overflow:hidden;padding:24px 20px 14px;gap:0;position:relative"><div style="position:absolute;top:9px;left:50%;width:70px;height:7px;margin-left:-35px;border-radius:4px;background:#D3DCEA"></div><div id="chat" style="display:flex;flex-direction:column;gap:8px;justify-content:flex-start;flex:1 1 0;min-height:0;overflow:hidden"></div><div id="fu" style="display:flex;flex-direction:column;gap:5px;margin-top:6px"></div><div style="margin-top:8px;display:flex;align-items:center;gap:8px;border:1.5px solid #D3DCEA;border-radius:999px;padding:7px 8px 7px 14px;background:#fff"><span style="flex:1;height:9px;border-radius:5px;background:#EEF2F7"></span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="background:#1F8FE0;border-radius:50%;padding:5px;box-sizing:border-box"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></div>
     <div style="display:flex;flex-direction:column;gap:10px;flex:1;min-width:0">
@@ -1177,7 +1177,7 @@ input[type=range]{accent-color:var(--amber);width:100%}
   </div>
 </section>
 
-<section class="slide" id="s-cb2" data-notes="We keep the buyer’s original message as it is. What we compress is the conversation history we store in memory. Here, we save just the two models they’re comparing and their preference for oil-free cooking, so the bot has that context next time.">
+<section class="slide" id="s-cb2" data-notes="We leave the buyer’s original message untouched. For memory, we rewrite the key details into one short, clear instruction: compare the 4-litre and 5-litre models, and keep the buyer’s oil-free preference in mind.">
   <div class="eyebrow"><span>AI in e-commerce</span><span class="no"></span></div><div class="role rv" data-d="300">My role: designed conversation memory</div>
   
   <h2>Save the context, not every word</h2>
@@ -1187,7 +1187,7 @@ input[type=range]{accent-color:var(--amber);width:100%}
         <div class="cbub u rv" data-d="300">Hi, I am looking at two air fryers, a 4L one and a 5L one. I try to cook with less oil, so which one is better for me, and does it have an oil-free mode?</div>
         <div class="cbub b rv" data-d="3600">Model B (5L) has an oil-free mode. It suits you.</div>
       </div></div>
-    <div class="cbx rv" data-d="500" style="flex:1;border-top:5px solid var(--sky)"><h3>Saved memory</h3><div class="cbts" id="cbTs"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="cbsum" id="cbSm">A (4L) vs B (5L) · prefers oil-free</div><p>A short summary for later turns. The buyer’s message stays unchanged.</p></div>
+    <div class="cbx rv" data-d="500" style="flex:1;border-top:5px solid var(--sky)"><h3>Saved memory</h3><div class="cbts" id="cbTs"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="cbsum" id="cbSm">A (4L) vs B (5L) · prefers oil-free</div><p>A short instruction saved for later turns. The original message stays unchanged.</p></div>
   </div>
 </section>
 
@@ -1310,7 +1310,7 @@ input[type=range]{accent-color:var(--amber);width:100%}
   </div>
 </section>
 
-<section class="slide" id="s-stock" data-notes="From tarot to a different kind of prediction: my stock bot. It used market headlines and posts from people I follow on X to suggest entries, targets, and stop losses. The bot was confident. I was less convinced. It’s now enjoying an early retirement. [Pause.]">
+<section class="slide" id="s-stock" data-notes="My third project was a stock bot. It pulled from market headlines and people I follow on X to suggest entry, target, and stop-loss levels. The bot sounded confident. Then I lost money. So it’s now enjoying an early retirement. [Pause.]">
   <div class="eyebrow"><span>AI in my daily life</span><span class="no"></span></div>
   <h2>My stock bot is paying tuition</h2>
   <div class="row" id="skRow" style="gap:14px;align-items:stretch;cursor:pointer">
@@ -2068,7 +2068,7 @@ input[type=range]{accent-color:var(--amber);width:100%}
     at(500,function(){tb.style.transform='scale(1.3)';tb.style.background='#FFF1D6';tb.style.borderColor='#E58A00';tb.firstChild.style.color='#E58A00';lb.textContent='Not helpful';});
     at(850,function(){tb.style.transform='scale(1)';});});
   $('thUp').addEventListener('click',function(){setFace('happy');$('rated').textContent='Thumbs up sent';$('rated').style.color='#12906f';});
-  HOOKS['s-chat']=function(){chStart('before',function(){at(4100,function(){chStart('after');});});};
+  HOOKS['s-chat']=function(){chStart('before');};
 
   /* 17: tarot: ask a question, draw three cards, own notes by scenario */
   var TC=[
