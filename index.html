@@ -853,6 +853,21 @@ input[type=range]{accent-color:var(--amber);width:100%}
 #pop .hxa .hxsell{font-size:22px;padding:12px 30px}
 .role{position:absolute;right:80px;top:36px;background:#FFF4E0;border:1px solid #FFD99A;color:#14233A;border-radius:999px;padding:6px 16px;font:700 16px var(--body);z-index:3}.g2b,.fub{transform-box:fill-box;transform-origin:50% 100%;transition:transform .7s}
 </style>
+<style>
+@keyframes archFlowIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@keyframes archFlowWire{from{opacity:0;stroke-dasharray:1 300}to{opacity:1;stroke-dasharray:300 0}}
+@keyframes archRouteFlash{from{fill-opacity:.45}to{fill-opacity:1}}
+#s-arch .arch-on .arch-stage{animation:archFlowIn .48s ease-out both}
+#s-arch .arch-on .arch-wire{animation-name:archFlowWire;animation-duration:.6s}
+#s-arch .arch-on .arch-st00{animation-delay:0s}
+#s-arch .arch-on .arch-st01{animation-delay:.3s}
+#s-arch .arch-on .arch-st02{animation-delay:.65s}
+#s-arch .arch-on .arch-st03{animation-delay:1.2s}
+#s-arch .arch-on .arch-st04{animation-delay:1.85s}
+#s-arch .arch-on .arch-st05{animation-delay:2.35s}
+#s-arch .arch-flash{animation:archRouteFlash .45s ease-out both}
+@media(prefers-reduced-motion:reduce){#s-arch .arch-stage,#s-arch .arch-flash{animation:none!important}}
+</style>
 </head>
 <body>
 <!-- icon library: drawn here, reused with <use> -->
@@ -974,33 +989,36 @@ input[type=range]{accent-color:var(--amber);width:100%}
   <div class="scene"><svg id="funnel" viewBox="0 0 1120 380" preserveAspectRatio="xMidYMid meet"></svg></div>
   <div class="chips" style="justify-content:center"><button type="button" class="ctab on" id="gvA">Assets run short</button><button type="button" class="ctab" id="gvB">Funders compete for the same loans</button><button type="button" class="ctab" id="gvC">Pool quality decays over time</button></div>
 </section>
-<section class="slide" id="s-arch" data-notes="I'm designing two layers. The first reads funder documents, flags rules for confirmation, and checks today's portfolio. The second picks a strategy to test: prioritise scarce loans, rebalance the pool, or allocate jointly. The optimizer calculates a plan, and our team makes the final call.">
+<section class="slide" id="s-arch" data-notes="I'm designing two layers. The first reads funder contracts and checks today's loan pool against approved rules. The second routes the problem to an allocation strategy. The optimizer calculates the plan, a separate risk check blocks rule breaches, and our team decides.">
  <div class="eyebrow"><span>AI in finance</span><span class="no"></span></div>
  <div class="role">My project · design in progress</div>
  <h2>The funding agent: from problem to plan</h2>
- <div style="margin:18px 0 0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 345" width="1120" height="345" role="img" aria-label="Confirmed funder rules and today's loan pool help the agent identify the funding problem. The agent routes to one of three strategies. The optimizer calculates a plan for the team to approve." style="display:block;width:100%;height:auto">
+ <div style="margin:18px 0 0"><svg xmlns="http://www.w3.org/2000/svg" id="archDiagram" viewBox="0 0 1120 380" width="1120" height="380" role="img" aria-label="Confirmed funder rules and today's loan pool help the agent identify the funding problem. The agent routes to one of three strategies. The optimizer calculates a plan that passes a mandatory risk check before human approval." style="display:block;width:100%;height:auto">
 <defs>
  <marker id="arch-arrow-end" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M1 1 L6 4 L1 7" fill="none" stroke="#8D9CB0" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></marker>
  <linearGradient id="arch-panel-bg" x1="0%" y1="0%" x2="100%" y2="100%"><stop stop-color="#173150"/><stop offset="100%" stop-color="#14243D"/></linearGradient>
 </defs>
 <g font-family="IBM Plex Sans,Arial,sans-serif">
  <g fill="none" stroke="#A8B9CD" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M275 92 H300 Q313 92 313 106 V153 Q313 173 332 173 H349" marker-end="url(#arch-arrow-end)"/>
-  <path d="M275 252 H300 Q313 252 313 238 V194 Q313 173 332 173"/>
-  <path d="M749 173 H790" marker-end="url(#arch-arrow-end)"/>
+  <path class="arch-wire arch-stage arch-st01" d="M275 92 H300 Q313 92 313 106 V153 Q313 173 332 173 H349" marker-end="url(#arch-arrow-end)"/>
+  <path class="arch-wire arch-stage arch-st01" d="M275 252 H300 Q313 252 313 238 V194 Q313 173 332 173"/>
+  <path class="arch-wire arch-stage arch-st03" d="M749 173 H790" marker-end="url(#arch-arrow-end)"/>
  </g>
+ <g class="arch-stage arch-st00">
  <rect x="1" y="27" width="274" height="130" rx="19" fill="#FFFFFF" stroke="#E0C9A3" stroke-width="1.6"/>
  <rect x="1" y="185" width="274" height="132" rx="19" fill="#FFFFFF" stroke="#BBDBDC" stroke-width="1.6"/>
  <g transform="translate(20 60)"><rect width="48" height="48" rx="12" fill="#FFF2D8"/><rect x="15" y="10" width="20" height="27" rx="3" fill="none" stroke="#A76611" stroke-width="2"/><path d="M20 18h10m-10 6h10m-10 6h6" stroke="#A76611" stroke-width="2" stroke-linecap="round"/></g>
  <g transform="translate(20 218)"><rect width="48" height="48" rx="12" fill="#E7F4F4"/><path d="M13 35h23 M17 30V22 M25 30V15 M33 30V11" fill="none" stroke="#337779" stroke-width="2.7" stroke-linecap="round"/></g>
  <text x="84" y="59" font-size="12" font-weight="700" letter-spacing="1.4" fill="#996114">CONTRACT INPUT</text>
- <text x="84" y="87" font-size="20" font-weight="700" fill="#162840">Funder documents</text>
+ <text x="84" y="87" font-size="20" font-weight="700" fill="#162840">Funder contracts</text>
  <text x="84" y="112" font-size="16" fill="#50647D">PC · EC · term sheets</text>
  <text x="84" y="136" font-size="14" font-weight="600" fill="#996114">Rules → human confirms</text>
  <text x="84" y="218" font-size="12" font-weight="700" letter-spacing="1.4" fill="#377779">LIVE INPUT</text>
  <text x="84" y="246" font-size="23" font-weight="700" fill="#162840">Today’s portfolio</text>
  <text x="84" y="271" font-size="16" fill="#50647D">Eligible loans · pool data</text>
  <text x="84" y="294" font-size="16" fill="#50647D">Funder demand</text>
+ </g>
+ <g class="arch-stage arch-st02">
  <rect x="350" y="14" width="399" height="316" rx="24" fill="url(#arch-panel-bg)"/>
  <text x="379" y="55" font-size="13" font-weight="700" letter-spacing="2" fill="#A8D8FD">01 / AGENT</text>
  <text x="379" y="89" font-size="27" font-weight="700" fill="#FFFFFF">Identify today’s problem</text>
@@ -1011,7 +1029,9 @@ input[type=range]{accent-color:var(--amber);width:100%}
  <text id="archCase2" x="379" y="239" font-size="26" font-weight="700" fill="#FFFFFF">same eligible loans.</text>
  <text x="379" y="274" font-size="17" fill="#C5D6E9">Find a plan that respects</text>
  <text x="379" y="299" font-size="17" fill="#C5D6E9">both sets of rules.</text>
- <rect x="791" y="14" width="328" height="316" rx="22" fill="#FFFFFF" stroke="#BED7D9" stroke-width="1.7"/>
+ </g>
+ <g class="arch-stage arch-st03">
+ <rect x="791" y="14" width="328" height="351" rx="22" fill="#FFFFFF" stroke="#BED7D9" stroke-width="1.7"/>
  <text x="813" y="51" font-size="12" font-weight="700" letter-spacing="1.6" fill="#327575">02 / STRATEGY &amp; SOLVER</text>
  <text x="813" y="82" font-size="24" font-weight="700" fill="#162840">Route to a strategy</text>
  <g>
@@ -1025,8 +1045,19 @@ input[type=range]{accent-color:var(--amber);width:100%}
   <text x="823" y="228" font-size="11" font-weight="700" letter-spacing="1" fill="#327575">FUNDERS COMPETE</text>
   <text x="823" y="248" font-size="17" font-weight="700" fill="#162840">Optimise jointly</text>
  </g>
- <text x="813" y="286" font-size="15" font-weight="700" fill="#162840">Solver calculates · BD / PM approve</text>
- <text x="813" y="309" font-size="14" fill="#50647D">No automatic execution</text>
+ </g>
+ <g class="arch-stage arch-st04">
+  <path d="M954 258v10" stroke="#A88B64" stroke-width="1.8" marker-end="url(#arch-arrow-end)"/>
+  <rect x="807" y="270" width="295" height="56" rx="11" fill="#FFF2D8" stroke="#D8AC64" stroke-width="1.7"/>
+  <path d="M827 283l8 3v7c0 5-3 8-8 11-5-3-8-6-8-11v-7z" fill="none" stroke="#996114" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M823 294l3 3 5-6" fill="none" stroke="#996114" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="846" y="292" font-size="11" font-weight="700" letter-spacing="1.4" fill="#996114">03 / RISK CHECK</text>
+  <text x="846" y="313" font-size="16" font-weight="700" fill="#162840">Block plans that breach limits</text>
+ </g>
+ <g class="arch-stage arch-st05">
+  <circle cx="820" cy="345" r="5" fill="#3F8F96"/>
+  <text x="833" y="351" font-size="15" font-weight="700" fill="#162840">BD / PM approve · No auto-execution</text>
+ </g>
 </g></svg></div>
  <div style="display:flex;align-items:center;gap:14px;margin-left:350px;margin-top:0">
   <button id="arN" type="button" class="ctab" aria-pressed="false" style="background:#FFFFFF;color:#173150;border-color:#ADC2D8;box-shadow:0 2px 5px rgba(20,35,58,.08)">Try the payday example</button>
@@ -2265,8 +2296,16 @@ input[type=range]{accent-color:var(--amber);width:100%}
         route.setAttribute('stroke', selected?'#81C4BC':'#D8E3ED');
       });
     }
-    btn.onclick=function(){activeExample=!activeExample;paintExample();};
-    HOOKS['s-arch']=function(){activeExample=false;paintExample();};
+    btn.onclick=function(){
+      activeExample=!activeExample;paintExample();
+      var route=$('archRoute'+(activeExample?0:2));
+      route.classList.remove('arch-flash');void route.getBoundingClientRect().width;route.classList.add('arch-flash');
+    };
+    HOOKS['s-arch']=function(){
+      activeExample=false;paintExample();
+      var diagram=$('archDiagram');
+      diagram.classList.remove('arch-on');void diagram.getBoundingClientRect().width;diagram.classList.add('arch-on');
+    };
   })();
 
   /* slide 7: gates, then many funders */
