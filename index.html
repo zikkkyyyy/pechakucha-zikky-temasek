@@ -974,12 +974,36 @@ input[type=range]{accent-color:var(--amber);width:100%}
   <div class="scene"><svg id="funnel" viewBox="0 0 1120 380" preserveAspectRatio="xMidYMid meet"></svg></div>
   <div class="chips" style="justify-content:center"><button type="button" class="ctab on" id="gvA">Assets run short</button><button type="button" class="ctab" id="gvB">Funders compete for the same loans</button><button type="button" class="ctab" id="gvC">Pool quality decays over time</button></div>
 </section>
-<section class="slide" id="s-arch" data-notes="The right allocation strategy can change from day to day. That’s why I’m designing an agent to help. First, it identifies the problem, like a loan shortage on payday. Then it recommends an allocation strategy. Our team reviews the recommendation and makes the final call.">
-  <div class="eyebrow"><span>AI in finance</span><span class="no"></span></div><div class="role rv" data-d="300">My project · in progress · I design both layers</div>
-  <h2>An AI agent: recognise the problem, call the strategy</h2>
-  <div class="scene" id="archScene"></div>
-  <div id="agS2"><div class="agp rv" data-d="200"><b>Asset performance</b><div class="agbr" id="agR0"><span>Eligible assets</span><div class="tr"><div class="fl" style="width:80%"></div></div></div><div class="agbr" id="agR1"><span>Pool metrics (PC)</span><div class="tr"><div class="fl" style="width:75%"></div></div></div><div class="agbr" id="agR2"><span>Funder demand</span><div class="tr"><div class="fl" style="width:55%"></div></div></div></div><div class="cbar rv" data-d="500"></div><div class="cbl rv" id="agB" data-d="700">Problem recognition<small id="agBt">AI agent</small></div><div class="cbar rv" data-d="1000"></div><div class="agm"><div class="agmod rv" data-d="1200" id="agM0"><b>Scarcity priority</b><span>Assets short: weight rare loans, set funder priority</span></div><div class="agmod rv" data-d="1400" id="agM1"><b>PC uplift</b><span>Metric off target: raise it with targeted picks</span></div><div class="agmod rv" data-d="1600" id="agM2"><b>Joint optimization</b><span>Funders compete: split loans at once</span></div></div><div class="cbar rv" data-d="1800"></div><div class="agpm rv" id="agPM" data-d="2000"><div class="agck">✓</div><b>BD / PM approve</b><span>review each plan</span></div></div>
-  <div class="chips" style="justify-content:center"><button type="button" class="ctab" id="arN">A pool limit is near its cap</button></div>
+<section class="slide" id="s-arch" data-notes="Before we can allocate anything, we need to know what problem we're solving. I'm designing an agent to read funder documents, flag clauses for review, and compare approved rules with today's loan pool. It identifies what’s at risk. Then the optimizer calculates a plan, and our team reviews it.">
+ <div class="eyebrow"><span>AI in finance</span><span class="no"></span></div>
+ <div class="role">My project · design in progress</div>
+ <h2>Define the problem before solving it</h2>
+ <div style="display:grid;grid-template-columns:230px 32px minmax(0,1fr) 32px 245px;align-items:stretch;gap:10px;margin-top:10px">
+  <div style="background:#fff;border:2px solid #D3DCEA;border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:14px">
+   <span class="tag amber">INPUTS</span>
+   <div><b style="font-size:22px">Funder documents</b><br><span style="font-size:17px;color:var(--mute)">EC · PC · term sheets</span></div>
+   <div><b style="font-size:22px">Current portfolio</b><br><span style="font-size:17px;color:var(--mute)">Eligible loans · pool metrics · demand</span></div>
+  </div>
+  <span aria-hidden="true" style="align-self:center;text-align:center;font-size:27px;color:#64768D">→</span>
+  <div style="background:#F0F7FE;border:2px solid #80BCE9;border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:11px">
+   <span class="tag sky">01 · AGENT</span>
+   <b style="font-size:25px">What is at risk today?</b>
+   <div style="font-size:17px">Extract draft rules with links to clauses.</div>
+   <div style="font-size:17px"><b>Human confirms the rules.</b></div>
+   <div style="font-size:17px">Compare approved rules with the loan pool. Flag a shortage, potential breach or conflicting demand.</div>
+  </div>
+  <span aria-hidden="true" style="align-self:center;text-align:center;font-size:27px;color:#64768D">→</span>
+  <div style="background:#fff;border:2px solid #B7DADD;border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:12px">
+   <span class="tag mint">02 · OPTIMIZER</span>
+   <b style="font-size:24px">Calculate a plan</b>
+   <div style="font-size:17px;color:var(--mute)">Apply approved constraints and the allocation goal.</div>
+   <div style="font-size:17px"><b>Team reviews the plan.</b><br>No automatic execution.</div>
+  </div>
+ </div>
+ <div style="background:#FFF9ED;border:1px solid #F3CD83;border-radius:15px;margin-top:4px;padding:12px 18px;display:flex;align-items:center;gap:18px">
+  <button id="arN" class="ctab" type="button" aria-pressed="false" style="flex:none;align-self:center">Try an example</button>
+  <div id="archExample" aria-live="polite" style="font-size:18px;line-height:1.35;color:#14233A"><b>Output:</b> A specific allocation question, with the evidence and rules attached.</div>
+ </div>
 </section>
 
 <section class="slide skip" id="s-sim" data-notes="Let's play with it. Drag the sliders: these are the pool rules, like average tenor, offline share and average rate. The algorithm drops loans that break the rules until the pool passes, and keeps as many as it can. It's a toy model, with made-up loans.">
@@ -1745,7 +1769,7 @@ input[type=range]{accent-color:var(--amber);width:100%}
   function goStart(){setPlaying(false);closePop();show(0);start.classList.remove('off');notes.textContent=INTRO;pushNotes();storyPaint();}
   var SD=[];
   (function(){
-    var NAME={'s-hook':'Whose money is in every loan','s-banks':'Every funder speaks differently','s-g1':'Funders compete','s-g2':'Assets run short','s-g3':'Quality decays','s-fu0':'Users stop early','s-owned':'The big idea','s-gates':'The pool problem','s-arch':'An AI agent','s-q2':'Shopee Shop Chatbot','s-bridge':'Answered is not resolved','s-cb1':'NLU to LLM','s-chat':'It was forgotten','s-cb2':'Rewrite and memory','s-cb3':'The next question','s-shopee':'What moved','s-diff':'Do differently today','s-ledger':'Ledger Shortcut','s-tarot':'Tarot','s-stock':'Stock bot','s-close':'Thank you'};
+    var NAME={'s-hook':'Whose money is in every loan','s-banks':'Every funder speaks differently','s-g1':'Funders compete','s-g2':'Assets run short','s-g3':'Quality decays','s-fu0':'Users stop early','s-owned':'The big idea','s-gates':'The pool problem','s-arch':'Define the problem before solving it','s-q2':'Shopee Shop Chatbot','s-bridge':'Answered is not resolved','s-cb1':'NLU to LLM','s-chat':'It was forgotten','s-cb2':'Rewrite and memory','s-cb3':'The next question','s-shopee':'What moved','s-diff':'Do differently today','s-ledger':'Ledger Shortcut','s-tarot':'Tarot','s-stock':'Stock bot','s-close':'Thank you'};
     var SNAP=['Funding','AI','Team and life'];
     var GROUPS=[['Hook',[['s-hook']]],['3 things about me',[['s-snap']]],['AI in finance',[['s-banks','s-g1','s-g2','s-g3','s-arch']]],['AI in e-commerce',[['s-q2','s-cb1','s-bridge','s-chat','s-cb2','s-fu0','s-cb3','s-shopee']]],['AI in my daily life',[['s-ledger','s-tarot','s-stock']]],['Q&A',[['s-close']]]];
     var box=document.getElementById('story');
@@ -2200,31 +2224,15 @@ input[type=range]{accent-color:var(--amber);width:100%}
 
   /* slide 9: architecture with an AI agent */
   (function(){
-    var sc=document.getElementById('archScene'),near=false;
-    function tile(t,sub,bg,bd){return '<div style="background:'+bg+';border:2px solid '+bd+';border-radius:12px;padding:5px 12px;text-align:left"><b style="display:block;font:700 18px var(--display);color:#14233A">'+t+'</b>'+(sub?'<span style="font:500 14px var(--body);color:#5B6B82">'+sub+'</span>':'')+'</div>';}
-    function knob(n,id,v,c){return '<div style="display:flex;align-items:center;gap:10px"><span style="width:150px;text-align:left;font:600 14px var(--body);color:#14233A">'+n+'</span><div style="flex:1;height:10px;border-radius:5px;background:#E3EAF4;overflow:hidden"><i id="'+id+'" style="display:block;height:100%;width:'+v+'%;background:'+c+';transition:width .8s"></i></div></div>';}
-    function col(tag,cls,top,inner,w){return '<div class="card" style="width:'+w+'px;flex:none;border-top:4px solid '+top+';padding:10px 16px;gap:6px;justify-content:flex-start"><span class="tag '+cls+'">'+tag+'</span>'+inner+'</div>';}
-    var ar='<span style="align-self:center;font:700 30px var(--mono);color:#5B6B82">→</span>';
-    var inA=tile('Loan pool','eligible loans','#FFF6E5','#FFD99A')+tile('Rules','EC per loan · PC per pool','#FFF6E5','#FFD99A')+tile('Funder terms','targets · minimum amount','#FFF6E5','#FFD99A')+tile('Cutoff calendar','upcoming funders','#FFF6E5','#FFD99A');
-    var ag='<div style="font:800 26px var(--display);color:#14233A;text-align:left">AI agent</div><div style="font:500 15px var(--body);color:#5B6B82;text-align:left;margin-top:-4px">reads the state, picks the strategy</div><div style="display:flex;flex-direction:column;gap:8px;margin-top:2px">'+knob('Scarcity weight','kn1',55,'#1F8FE0')+knob('Funder priority','kn2',45,'#1F8FE0')+knob('Reserve for later funders','kn3',70,'#1F8FE0')+knob('Diversify users','kn4',15,'#E58A00')+'</div><div style="display:flex;gap:8px;margin-top:8px"><span style="flex:1;background:#E6F1FB;border:2px solid #1F8FE0;border-radius:999px;padding:6px 10px;font:700 15px var(--body)">Greedy</span><span style="flex:1;background:#E6F1FB;border:2px solid #1F8FE0;border-radius:999px;padding:6px 10px;font:700 15px var(--body)">Joint</span></div>';
-    var cm=''+tile('EC · minimum amount','one funder per loan','#E3F1F2','#3F8F96')+''+tile('PC','updated after every sale','#FFF6E5','#E58A00')+'<div style="margin-top:6px">'+tile('Solver','many constraints, many targets','#E3F1F2','#3F8F96')+'</div>';
-    var out=tile('Pool per funder','A · B · C','#fff','#D3DCEA')+'<div style="text-align:center;font:700 20px var(--mono);color:#5B6B82;line-height:1">↓</div>'+tile('PM review','confirm or adjust','#FFF6E5','#E58A00')+'<div style="text-align:center;font:700 20px var(--mono);color:#5B6B82;line-height:1">↓</div>'+tile('Sale executed','new pool state','#fff','#D3DCEA');
-    var why=['Funders differ and change','Limits move with every sale','The pool decays over time','Many targets at once'].map(function(t){return '<span style="background:#FFF6E5;border:2px solid #FFD99A;border-radius:999px;padding:7px 16px;font:700 16px var(--body);color:#14233A">'+t+'</span>';}).join('');
-    var does=['Reads the pool and limits now','Picks greedy or joint','Tunes the knobs','Re-plans after every sale','Explains the call to the PM'].map(function(t){return '<span style="background:#E6F1FB;border:2px solid #1F8FE0;border-radius:999px;padding:5px 12px;font:700 14px var(--body);color:#14233A">'+t+'</span>';}).join('');
-    sc.innerHTML='<div style="display:flex;flex-direction:column;height:100%;gap:9px;justify-content:center"><div style="display:flex;gap:10px;justify-content:center;align-items:center">'+why+'</div><div style="display:flex;gap:14px;justify-content:center">'+col('Inputs','amber','#E58A00',inA,238)+ar+col('Decision','sky','#1F8FE0',ag,300)+ar+col('Optimization','mint','#3F8F96',cm,250)+ar+col('Output','amber','#E58A00',out,200)+'</div><div style="display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap">'+does+'</div><div id="fbk" style="align-self:center;border:2px dashed #9AA9BF;border-radius:999px;padding:4px 18px;font:600 15px var(--body);color:#5B6B82;transition:all .4s">↺ State flows back after every sale</div></div>';
-    function setK(){var v=near?[55,45,70,92]:[55,45,70,15];v.forEach(function(x,i){document.getElementById('kn'+(i+1)).style.width=x+'%';});var f=document.getElementById('fbk');f.style.borderColor=near?'#E58A00':'#9AA9BF';f.style.color=near?'#E58A00':'#5B6B82';f.style.background=near?'#FFF6E5':'transparent';document.getElementById('arN').classList.toggle('on',near);document.getElementById('arN').textContent=near?'Back to normal':'A pool limit is near its cap';}
-    document.getElementById('arN').onclick=function(){clearAt();near=!near;setK();};
-    HOOKS['s-arch']=function(){
-    var sc=$('s-arch'),B=$('agB'),BT=$('agBt'),PM=$('agPM'),M=[0,1,2].map(function(i){return $('agM'+i);}),R=[0,1,2].map(function(i){return $('agR'+i);});
-    var NORM=[80,75,55],BAD=[22,35,96],TAG=['Assets short','PC needs uplift','Funders compete'];
-    [].forEach.call(sc.querySelectorAll('.rv'),function(e){e.classList.remove('on');var d=+e.getAttribute('data-d')||0;at(d,function(){e.classList.add('on');});});
-    function reset(){M.forEach(function(m){m.classList.remove('act');});R.forEach(function(r,i){r.classList.remove('bad');r.querySelector('.fl').style.width=NORM[i]+'%';});BT.textContent='AI agent';PM.classList.remove('ok');}
-    reset();
-    function go(k,t0){at(t0,function(){reset();R[k].classList.add('bad');R[k].querySelector('.fl').style.width=BAD[k]+'%';});
-      at(t0+700,function(){BT.textContent=TAG[k];B.style.animation='none';void B.offsetWidth;B.style.animation='cbp 1s ease-in-out 1';});
-      at(t0+1400,function(){M[k].classList.add('act');});at(t0+2000,function(){PM.classList.add('ok');});}
-    go(0,1800);go(1,4000);go(2,6200);
-  };
+    var btn = $('arN'), target = $('archExample');
+    var startExample = target.innerHTML, activeExample = false;
+    function paintExample(){
+      btn.setAttribute('aria-pressed',String(activeExample));
+      btn.textContent=activeExample?'Reset example':'Try an example';
+      target.innerHTML=activeExample?'<b>Example · payday:</b> The eligible pool is too small for both requests. Which loans can go to each funder without breaking either set of rules?':startExample;
+    }
+    btn.onclick=function(){activeExample=!activeExample;paintExample();};
+    HOOKS['s-arch']=function(){activeExample=false;paintExample();};
   })();
 
   /* slide 7: gates, then many funders */
