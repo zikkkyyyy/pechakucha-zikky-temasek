@@ -1130,10 +1130,10 @@ input[type=range]{accent-color:var(--amber);width:100%}
       <div class="card" style="flex:none;flex-direction:row;align-items:center;gap:16px;padding:12px 18px">
         <svg id="face" viewBox="0 0 120 120" width="96" height="96" style="flex:none"><g id="steam" opacity="0"><circle class="puff" cx="26" cy="22" r="7" fill="#C9D3E3"/><circle class="puff" cx="94" cy="22" r="7" fill="#C9D3E3" style="animation-delay:.4s"/></g><circle id="head" cx="60" cy="68" r="42" fill="#FFD166" stroke="#14233A" stroke-width="3"/><circle cx="43" cy="64" r="5" fill="#14233A"/><circle cx="77" cy="64" r="5" fill="#14233A"/><path id="brL" d="M33 52L53 52" stroke="#14233A" stroke-width="4" stroke-linecap="round"/><path id="brR" d="M87 52L67 52" stroke="#14233A" stroke-width="4" stroke-linecap="round"/><path id="mouth" d="M46 92L74 92" fill="none" stroke="#14233A" stroke-width="4" stroke-linecap="round"/><circle id="chL" cx="33" cy="80" r="7" fill="#FF8A80" opacity="0"/><circle id="chR" cx="87" cy="80" r="7" fill="#FF8A80" opacity="0"/></svg>
         <div style="display:flex;flex-direction:column;gap:6px"><div class="tag" style="font:500 15px var(--mono);letter-spacing:.08em;color:var(--mute)">THE BUYER · TURNS <b id="turns" style="color:var(--text)">0</b></div><div style="display:flex;gap:8px"><button class="btn" id="thUp" type="button" style="padding:6px 12px"><svg width="22" height="22" style="color:#3F8F96;vertical-align:middle"><use href="#i-thumb"/></svg></button><button class="btn" id="thDown" type="button" aria-label="Thumbs down" aria-pressed="false" style="padding:6px 12px"><svg width="22" height="22" style="color:#5B6B82;vertical-align:middle;transform:rotate(180deg)"><use href="#i-thumb"/></svg></button><span id="rated" class="hint" style="align-self:center"></span></div></div></div>
-      <div class="card" style="flex:none;padding:12px 18px"><span class="tag mint">Query rewrite</span><div id="rw" style="font-size:18px;line-height:1.35;min-height:50px;color:var(--mute)">Each question is rewritten with context</div></div>
+      <div class="card" style="flex:none;padding:12px 18px"><span class="tag mint">Query rewrite</span><div id="rw" style="font-size:18px;line-height:1.35;min-height:50px;color:var(--mute)"></div></div>
       <div class="card" style="flex:1;padding:12px 18px"><span class="tag sky">Long memory</span>
-        <div class="ctl">Raw history<div class="gauge"><i id="gRaw" style="background:var(--sky)"></i></div></div>
-        <div class="ctl">Compressed memory<div class="gauge"><i id="gMem" style="background:var(--mint)"></i></div></div>
+        <div class="ctl">Full chat<div class="gauge"><i id="gRaw" style="background:var(--sky)"></i></div></div>
+        <div class="ctl">Saved context<div class="gauge"><i id="gMem" style="background:var(--mint)"></i></div></div>
         <div id="memchips" class="chips" style="gap:8px"></div></div>
     </div>
   </div>
@@ -1969,35 +1969,37 @@ input[type=range]{accent-color:var(--amber);width:100%}
 
   /* 14: chatbot, lost "it" vs long memory and follow-up prediction */
   var CH={mode:'before',turn:0,stage:0,busy:false};
-  var CH0=['Compare Item A with Item B for oily skin','Item A is oil-free and suits oily skin. Item B is richer, better for dry skin.'];
+  var CH0=['Which is better for oily skin?','Item A is lighter.'];
   var FACE={neutral:{bl:'M33 52L53 52',br:'M87 52L67 52',m:'M46 92L74 92',head:'#FFD166',ch:0,st:0},angry:{bl:'M31 44L53 56',br:'M89 44L67 56',m:'M42 96Q60 80 78 96',head:'#FF9E8F',ch:1,st:1},happy:{bl:'M33 52L53 50',br:'M87 52L67 50',m:'M40 86Q60 104 80 86',head:'#FFD166',ch:0,st:0}};
   function setFace(k){var f=FACE[k];$('brL').setAttribute('d',f.bl);$('brR').setAttribute('d',f.br);$('mouth').setAttribute('d',f.m);$('head').setAttribute('fill',f.head);$('chL').setAttribute('opacity',f.ch);$('chR').setAttribute('opacity',f.ch);$('steam').setAttribute('opacity',f.st);$('face').setAttribute('class',k==='angry'?'angry':'');}
   function chGauge(raw,mem){$('gRaw').style.width=raw+'%';$('gMem').style.width=mem+'%';}
   (function(){var c=document.getElementById('chat');if(c&&window.MutationObserver)new MutationObserver(function(){c.scrollTop=c.scrollHeight;}).observe(c,{childList:true,subtree:true});})();
-  function chReset(m){CH.mode=m;CH.turn=0;CH.stage=0;CH.busy=false;$('chat').innerHTML='';$('fu').innerHTML='';$('rw').textContent='Each question is rewritten with context';$('rw').style.color='';$('turns').textContent='0';$('memchips').innerHTML='';$('rated').textContent='';chGauge(0,0);setFace('neutral');
+  function chReset(m){CH.mode=m;CH.turn=0;CH.stage=0;CH.busy=false;$('chat').innerHTML='';$('fu').innerHTML='';$('rw').textContent='';$('rw').style.color='';$('turns').textContent='0';$('memchips').innerHTML='';$('rated').textContent='';chGauge(0,0);setFace('neutral');
     [].forEach.call($('chatseg').children,function(b){b.classList.toggle('on',b.getAttribute('data-m')===m);});}
   function chTurn(q,rw,a,done){
     CH.busy=true;$('fu').innerHTML='';
     var chat=$('chat');mk('div','bubble u rise',q,chat);
     $('rw').innerHTML='';
-    if(rw){mk('div',null,'You typed: “'+q+'”',$('rw'));var r=mk('div',null,'Rewritten: “'+rw+'”',$('rw'));r.style.color='var(--text)';r.style.fontWeight='600';}
-    else if(CH.turn>0){var r2=mk('div',null,'No rewrite. The bot only sees “'+q+'”',$('rw'));r2.style.color='#E58A00';}
-    else{$('rw').textContent='First question, nothing to resolve yet';}
+    if(rw){var r=mk('div',null,'“it” → Item A',$('rw'));r.style.color='var(--text)';r.style.fontWeight='600';}
+    else if(CH.turn>0){var r2=mk('div',null,'“it” → unknown item',$('rw'));r2.style.color='#E58A00';}
+    else{$('rw').textContent='No rewrite needed';}
     var b=mk('div','bubble b rise','',chat);var d=mk('span','dots3','',b);d.innerHTML='<i></i><i></i><i></i>';
     while(chat.children.length>5)chat.removeChild(chat.firstChild);
-    at(800,function(){b.textContent='';typeText(b,a,function(){CH.turn++;$('turns').textContent=CH.turn;
+    at(1050,function(){b.textContent='';typeText(b,a,function(){CH.turn++;$('turns').textContent=CH.turn;
       if(CH.mode==='after'){chGauge([0,18,38,60,88][Math.min(CH.turn,4)],0);if(CH.turn>=2)setFace('happy');}
       CH.busy=false;done();});});
   }
   function chStart(m,done){
     clearAt();chReset(m);$('thDown').setAttribute('aria-pressed','false');
-    at(300,function(){chTurn(CH0[0],null,CH0[1],function(){
-      at(480,function(){
+    at(500,function(){chTurn(CH0[0],null,CH0[1],function(){
+      at(1800,function(){
         var q='Is it oil-free?';
-        if(m==='after'){chTurn(q,'Is Item A oil-free?','Yes. Item A is oil-free.',function(){chGauge(38,17);mk('span','chip rise','Item A · oily skin',$('memchips'));if(done)done();});}
-        else chTurn(q,null,'Sorry, which item are you referring to?',function(){
-          mk('div','bubble b rise','Please send the product name again.',$('chat'));
-          at(800,function(){$('thDown').click();mk('div','hint','Context lost · Buyer has to repeat it',$('fu'));if(done)done();});
+        if(m==='after'){chTurn(q,'Is Item A oil-free?','Yes, Item A is oil-free.',function(){chGauge(38,17);mk('span','chip rise','Item A · oily skin',$('memchips'));if(done)done();});}
+        else chTurn(q,null,'Which item do you mean?',function(){
+          at(650,function(){
+            mk('div','bubble b rise','I need the product name.',$('chat'));
+            at(1200,function(){$('thDown').click();if(done)done();});
+          });
         });
       });
     });});
@@ -2010,7 +2012,7 @@ input[type=range]{accent-color:var(--amber);width:100%}
     at(500,function(){tb.style.transform='scale(1.3)';tb.style.background='#FFF1D6';tb.style.borderColor='#E58A00';tb.firstChild.style.color='#E58A00';lb.textContent='Not helpful';});
     at(850,function(){tb.style.transform='scale(1)';});});
   $('thUp').addEventListener('click',function(){setFace('happy');$('rated').textContent='Thumbs up sent';$('rated').style.color='#12906f';});
-  HOOKS['s-chat']=function(){chStart('before',function(){at(2200,function(){chStart('after');});});};
+  HOOKS['s-chat']=function(){chStart('before',function(){at(4100,function(){chStart('after');});});};
 
   /* 17: tarot: ask a question, draw three cards, own notes by scenario */
   var TC=[
