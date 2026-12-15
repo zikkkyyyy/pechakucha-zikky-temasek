@@ -585,6 +585,25 @@ button.chip:hover{border-color:var(--amber)}
 #s-cb3 .fu-option[aria-pressed=true]{border-color:#D75436;background:#FCE1D4;color:#913724}
 #s-cb3 .fu-compose{display:flex;align-items:center;justify-content:space-between;margin:0;padding:9px 14px;background:#fff;border-top:1px solid #E7EBEF;color:#758495;font:500 14px var(--body)}
 #s-cb3 .fu-compose b{color:#C84C33}
+/* Follow-up demo: match the deck’s existing phone interface. */
+#s-cb3 .fu-demo{width:410px;border:3px solid var(--sky);border-radius:34px;background:#fff;position:relative;padding:22px 13px 12px;box-shadow:0 5px 14px rgba(20,35,58,.06)}
+#s-cb3 .fu-demo::before{content:"";position:absolute;top:8px;left:calc(50% - 31px);width:62px;height:6px;border-radius:8px;background:#D3DCEA}
+#s-cb3 .fu-head{padding:5px 0 7px;border-bottom:0}
+#s-cb3 .fu-avatar{background:#E8F2FE;color:#2587D4}
+#s-cb3 .fu-back,#s-cb3 .fu-more{color:#2587D4}
+#s-cb3 .fu-transcript{padding:4px 0 5px;min-height:156px;gap:6px}
+#s-cb3 .fu-bubble.bubble{font-size:15px;line-height:1.22;max-width:82%;padding:7px 10px;border-radius:13px;color:#14233A}
+#s-cb3 .fu-bubble.u{background:#218AD3;color:#fff;margin-right:29px}
+#s-cb3 .fu-bubble.b{background:#EEF3FA;margin-left:29px;border-color:#D3DCEA}
+#s-cb3 .fu-bubble.b::before,#s-cb3 .fu-bubble.u::after{width:24px;height:24px}
+#s-cb3 .fu-bubble.b::before{left:-29px}#s-cb3 .fu-bubble.u::after{right:-29px}
+#s-cb3 .fu-option-tray{border:0;padding:5px 0 8px;gap:4px}
+#s-cb3 .fu-label{font:700 13px var(--mono);color:#A8660C}
+#s-cb3 .fu-options{display:grid;grid-template-columns:1fr;gap:4px}
+#s-cb3 .fu-option,#s-cb3 .fu-option.voucher{font:600 14px var(--mono);text-align:left;border:1px solid #E58A00;border-radius:999px;background:#fff;color:#14233A;padding:5px 11px}
+#s-cb3 .fu-option[aria-pressed=true]{background:#FFF1D6;border-color:#E58A00;color:#14233A}
+#s-cb3 .fu-compose{margin-top:2px;border:1.5px solid #D3DCEA;border-radius:24px;padding:4px 6px 4px 12px}
+#s-cb3 .fu-compose b{display:grid;place-items:center;border-radius:50%;width:23px;height:23px;background:#218AD3;color:white}
 .fu-sources{flex:1;min-width:0;display:flex;flex-direction:column;gap:12px;justify-content:center}
 .fu-source{background:#fff;border-left:5px solid var(--amber);border-radius:14px;padding:13px 16px;box-shadow:0 4px 12px rgba(20,35,58,.06)}
 .fu-source b{display:block;font:700 21px var(--display);color:var(--text)}
@@ -1193,12 +1212,12 @@ input[type=range]{accent-color:var(--amber);width:100%}
       <div class="fu-head"><span class="fu-back" aria-hidden="true">‹</span><span class="fu-avatar" aria-hidden="true"><svg width="20" height="20"><use href="#i-chat"/></svg></span><div><strong>Shop Assistant</strong><small>Automated replies</small></div><span class="fu-more" aria-hidden="true">···</span></div>
       <div class="fu-transcript">
         <div class="fu-time">2:00 AM</div>
-        <div class="fu-bubble mine">Does it have an oil-free mode?</div>
-        <div class="fu-bubble bot">Yes, the 5L model has one.</div>
+        <div class="fu-bubble bubble u">Does it have an oil-free mode?</div>
+        <div class="fu-bubble bubble b">Yes, the 5L model has one.</div>
         <div class="fu-response" id="fuDemoResponse" aria-live="polite"></div>
       </div>
-      <div class="fu-option-tray"><div class="fu-label">Suggested for you</div><div class="fu-options"><button type="button" class="fu-option" data-fu="clean" aria-pressed="false">Easy to clean?</button><button type="button" class="fu-option" data-fu="size" aria-pressed="false">How big is it?</button><button type="button" class="fu-option voucher" data-fu="voucher" aria-pressed="false"><svg viewBox="0 0 18 14" width="15" height="13" aria-hidden="true"><path d="M1 2h16v3a2 2 0 0 0 0 4v3H1V9a2 2 0 0 0 0-4z M11 3v2m0 2v2m0 1v1" stroke="currentColor" fill="none" stroke-width="1.4"/></svg> Claim a voucher</button></div></div>
-      <div class="fu-compose" aria-hidden="true"><span>Type a message…</span><b>➤</b></div>
+      <div class="fu-option-tray"><div class="fu-label">Try asking</div><div class="fu-options"><button type="button" class="fu-option" data-fu="clean" aria-pressed="false">Easy to clean?</button><button type="button" class="fu-option" data-fu="size" aria-pressed="false">How big is it?</button><button type="button" class="fu-option voucher" data-fu="voucher" aria-pressed="false"><svg viewBox="0 0 18 14" width="15" height="13" aria-hidden="true"><path d="M1 2h16v3a2 2 0 0 0 0 4v3H1V9a2 2 0 0 0 0-4z M11 3v2m0 2v2m0 1v1" stroke="currentColor" fill="none" stroke-width="1.4"/></svg> Claim a voucher</button></div></div>
+      <div class="fu-compose" aria-hidden="true"><span>Type a message…</span><b>→</b></div>
     </div>
     <div class="fu-sources"><div class="fu-source"><b>Related questions</b><span>What real users asked next</span></div><div class="fu-source" style="border-color:var(--sky)"><b>Nearby topics</b><span>Real questions from related topics</span></div><div class="fu-source" style="border-color:var(--mint)"><b>Next step</b><span>Show a voucher when the buyer is eligible</span></div></div>
   </div>
@@ -1934,7 +1953,7 @@ input[type=range]{accent-color:var(--amber);width:100%}
       var opts=box.querySelectorAll('[data-fu]');
       box.addEventListener('click',function(e){var b=e.target.closest('button[data-fu]');if(!b)return;
         opts.forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});out.innerHTML='';
-        var x=replies[b.getAttribute('data-fu')];mk('div','fu-bubble mine rise',x[0],out);mk('div','fu-bubble bot rise',x[1],out);
+        var x=replies[b.getAttribute('data-fu')];mk('div','fu-bubble bubble u rise',x[0],out);mk('div','fu-bubble bubble b rise',x[1],out);
       });
       HOOKS['s-cb3']=function(){out.innerHTML='';opts.forEach(function(x){x.setAttribute('aria-pressed','false');});reveal('s-cb3');};
     })();
