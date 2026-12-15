@@ -1129,16 +1129,32 @@ input[type=range]{accent-color:var(--amber);width:100%}
   </div>
 </section>
 
-<section class="slide" id="s-q2" data-notes="My second story is AI in e-commerce. Before buying, shoppers often have questions. Shopee’s Shop Chatbot answers on behalf of sellers. It can answer product questions, recommend items, and point shoppers to promotions.">
+<section class="slide" id="s-q2" data-notes="Sellers can’t be online around the clock. If a buyer asks a question and has to wait, they may move on. At Shopee, we built the Shop Chatbot to answer on the seller’s behalf, so the buyer can keep shopping.">
   <div class="eyebrow"><span>AI in e-commerce</span><span class="no"></span></div>
-  <h2>How Shop Chatbot helps sellers</h2>
-  <div class="row" style="gap:16px;align-items:center">
-    <div class="card" style="flex:1;justify-content:center;gap:18px"><span class="tag sky">1 · Buyer asks</span><div style="font:700 29px/1.25 var(--display)">“Does this come in black?”</div></div>
-    <span style="font:700 34px var(--body);color:var(--mute)">→</span>
-    <div class="phone" style="flex:0 0 260px;min-height:300px;padding:25px 18px;justify-content:center;gap:14px"><span class="tag amber">2 · Shop Chatbot</span><div class="bubble u" style="font-size:17px">Does this come in black?</div><div class="bubble b" style="font-size:17px">Yes! Black is available.</div></div>
-    <span style="font:700 34px var(--body);color:var(--mute)">→</span>
-    <div class="card" style="flex:1.25;justify-content:center;gap:16px"><span class="tag mint">3 · Answers for the seller</span><div class="box2" style="font-size:21px"><b>Product Q&amp;A</b><br>Answer product questions</div><div class="box2" style="font-size:21px"><b>Sales Guiding</b><br>Recommend items or promotions</div></div>
-  </div>
+  <h2>When the seller is offline</h2>
+  <div style="margin-top:18px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 417" width="1120" height="417" role="img" aria-label="The same buyer question when a seller is offline versus with the Shopee Shop Chatbot. With the chatbot, the shopper can get a product answer and continue shopping." style="display:block;width:100%;height:auto">
+<g font-family="IBM Plex Sans,Arial,sans-serif">
+<rect x="306" y="4" width="508" height="66" rx="22" fill="#172D49"/>
+<text x="560" y="27" font-size="12" font-weight="700" letter-spacing="1.5" fill="#B8D6F5" text-anchor="middle">SAME BUYER QUESTION · 10:42 PM</text>
+<text x="560" y="53" font-size="23" font-weight="700" fill="#fff" text-anchor="middle">“Does this come in black?”</text>
+<path d="M560 70v17H275v17 M560 87h285v17" stroke="#9CB1C7" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="4" y="106" width="542" height="299" rx="24" fill="#FFFFFF" stroke="#D4DEE9" stroke-width="2"/>
+<rect x="574" y="106" width="542" height="299" rx="24" fill="#F0F8FE" stroke="#92C5EB" stroke-width="2"/>
+<circle cx="42" cy="147" r="9" fill="#A3ADBA"/><circle cx="613" cy="147" r="9" fill="#2A9290"/>
+<text x="63" y="154" font-size="24" font-weight="700" fill="#162840">Seller is offline</text>
+<text x="634" y="154" font-size="24" font-weight="700" fill="#162840">Shop Chatbot replies</text>
+<rect x="27" y="182" width="280" height="62" rx="17" fill="#F1F4F8"/>
+<text x="46" y="220" font-size="21" font-weight="600" fill="#5B6D83">Waiting for a reply…</text>
+<rect x="598" y="182" width="304" height="62" rx="17" fill="#DAEDFC"/>
+<text x="617" y="220" font-size="21" font-weight="600" fill="#173A60">Yes, black is available.</text>
+<text x="28" y="280" font-size="16" fill="#5B6D83">Sellers can’t be online around the clock.</text>
+<text x="598" y="280" font-size="16" fill="#4E657D">Answers on the seller’s behalf.</text>
+<path d="M28 301H521 M598 301H1091" stroke="#D9E4EE" stroke-width="1.4"/>
+<text x="28" y="340" font-size="24" font-weight="700" fill="#5B436C">The buyer may move on.</text>
+<text x="598" y="340" font-size="24" font-weight="700" fill="#21586D">The buyer can keep shopping.</text>
+<rect x="598" y="355" width="118" height="31" rx="15" fill="#E1EFFB"/><text x="657" y="375" text-anchor="middle" font-weight="700" font-size="13" fill="#225988">PRODUCT Q&amp;A</text>
+<rect x="729" y="355" width="121" height="31" rx="15" fill="#E4F4F1"/><text x="789" y="375" text-anchor="middle" font-weight="700" font-size="13" fill="#347578">SALES GUIDING</text>
+</g></svg></div>
 </section>
 <section class="slide" id="s-cb1" data-notes="When I joined, we were moving from traditional NLU to an LLM. The chatbot has two layers. The first identifies what the shopper is asking. I worked on the second: how to answer. I expanded the knowledge base and designed Product Q&amp;A and Sales Guiding.">
   <div class="eyebrow"><span>AI in e-commerce</span><span class="no"></span></div><div class="role rv" data-d="300">My role: answer design, knowledge base and two modules</div>
@@ -1827,7 +1843,7 @@ input[type=range]{accent-color:var(--amber);width:100%}
   function goStart(){setPlaying(false);closePop();show(0);start.classList.remove('off');notes.textContent=INTRO;pushNotes();storyPaint();}
   var SD=[];
   (function(){
-    var NAME={'s-hook':'Whose money is in every loan','s-banks':'Every funder speaks differently','s-g1':'Funders compete','s-g2':'Assets run short','s-g3':'Quality decays','s-fu0':'Users stop early','s-owned':'The big idea','s-gates':'The pool problem','s-arch':'Define the problem before solving it','s-q2':'Shopee Shop Chatbot','s-bridge':'Answered is not resolved','s-cb1':'NLU to LLM','s-chat':'It was forgotten','s-cb2':'Rewrite and memory','s-cb3':'The next question','s-shopee':'What moved','s-diff':'Do differently today','s-ledger':'Ledger Shortcut','s-tarot':'Tarot','s-stock':'Stock bot','s-close':'Thank you'};
+    var NAME={'s-hook':'Whose money is in every loan','s-banks':'Every funder speaks differently','s-g1':'Funders compete','s-g2':'Assets run short','s-g3':'Quality decays','s-fu0':'Users stop early','s-owned':'The big idea','s-gates':'The pool problem','s-arch':'Define the problem before solving it','s-q2':'When the seller is offline','s-bridge':'Answered is not resolved','s-cb1':'NLU to LLM','s-chat':'It was forgotten','s-cb2':'Rewrite and memory','s-cb3':'The next question','s-shopee':'What moved','s-diff':'Do differently today','s-ledger':'Ledger Shortcut','s-tarot':'Tarot','s-stock':'Stock bot','s-close':'Thank you'};
     var SNAP=['Funding','AI','Team and life'];
     var GROUPS=[['Hook',[['s-hook']]],['3 things about me',[['s-snap']]],['AI in finance',[['s-banks','s-g1','s-g2','s-g3','s-arch']]],['AI in e-commerce',[['s-q2','s-cb1','s-bridge','s-chat','s-cb2','s-fu0','s-cb3','s-shopee']]],['AI in my daily life',[['s-ledger','s-tarot','s-stock']]],['Q&A',[['s-close']]]];
     var box=document.getElementById('story');
