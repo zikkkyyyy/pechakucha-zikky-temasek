@@ -566,6 +566,25 @@ button.chip:hover{border-color:var(--amber)}
 .fu-demo .fu-option{font:600 15px var(--body);background:#fff;border:1.5px solid var(--sky);color:#1768A8;border-radius:999px;padding:7px 10px;cursor:pointer}
 .fu-demo .fu-option[aria-pressed="true"]{background:#1F8FE0;color:#fff}
 .fu-demo .fu-response{font:500 16px/1.3 var(--body);color:var(--mute);min-height:64px}
+#s-cb3 .fu-demo{width:460px;overflow:hidden;padding:0;gap:0;background:#F6F7F9;align-self:flex-start}
+#s-cb3 .fu-head{display:flex;align-items:center;gap:10px;padding:11px 15px;background:#fff;border-bottom:1px solid #E7EBEF;color:#14233A;font:600 14px var(--body);letter-spacing:0}
+#s-cb3 .fu-head strong,#s-cb3 .fu-head small{display:block}#s-cb3 .fu-head strong{font-size:17px}#s-cb3 .fu-head small{color:#65768A;font-size:12px}
+#s-cb3 .fu-avatar{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;color:#943F22;background:#FFE5DA}
+#s-cb3 .fu-back,#s-cb3 .fu-more{font-size:25px;color:#AA4A34}#s-cb3 .fu-more{margin-left:auto;line-height:16px}
+#s-cb3 .fu-transcript{min-height:177px;padding:7px 13px 6px;display:flex;flex-direction:column;gap:7px}
+#s-cb3 .fu-time{text-align:center;color:#687887;font-size:12px}
+#s-cb3 .fu-bubble{max-width:90%;padding:7px 11px;font:600 15px/1.3 var(--body);width:max-content}
+#s-cb3 .fu-bubble.mine{align-self:flex-end;background:#FFE8DF;border-radius:13px 13px 3px 13px;color:#14233A;}
+#s-cb3 .fu-bubble.bot{align-self:flex-start;background:#fff;border:1px solid #E1E8EF;border-radius:13px 13px 13px 3px}
+#s-cb3 .fu-response{display:flex;flex-direction:column;min-height:0;gap:7px}
+#s-cb3 .fu-option-tray{background:#fff;padding:7px 12px 9px;display:grid;gap:6px;border-top:1px solid #E9EDF2}
+#s-cb3 .fu-label{font:600 12px var(--body);color:#586A7B}
+#s-cb3 .fu-options{display:flex;gap:6px;flex-wrap:wrap}
+#s-cb3 .fu-option{font:700 13px var(--body);background:#F5F8FB;border:1px solid #DCE6EE;color:#304F6B;padding:6px 8px;border-radius:12px;white-space:nowrap}
+#s-cb3 .fu-option.voucher{display:inline-flex;gap:4px;align-items:center;background:#FFF0E8;border-color:#FFCDBE;color:#A23E24}
+#s-cb3 .fu-option[aria-pressed=true]{border-color:#D75436;background:#FCE1D4;color:#913724}
+#s-cb3 .fu-compose{display:flex;align-items:center;justify-content:space-between;margin:0;padding:9px 14px;background:#fff;border-top:1px solid #E7EBEF;color:#758495;font:500 14px var(--body)}
+#s-cb3 .fu-compose b{color:#C84C33}
 .fu-sources{flex:1;min-width:0;display:flex;flex-direction:column;gap:12px;justify-content:center}
 .fu-source{background:#fff;border-left:5px solid var(--amber);border-radius:14px;padding:13px 16px;box-shadow:0 4px 12px rgba(20,35,58,.06)}
 .fu-source b{display:block;font:700 21px var(--display);color:var(--text)}
@@ -1165,13 +1184,23 @@ input[type=range]{accent-color:var(--amber);width:100%}
     </div>
   </div>
 </section>
-<section class="slide" id="s-cb3" data-notes="The second feature was follow-up suggestions: shoppers can tap a suggested question, drawn from real queries, related topics, or next steps. I designed this two or three years ago, when I saw it less often in chatbots. Today, similar suggestions are much more common.">
+<section class="slide" id="s-cb3" data-notes="The second feature was follow-up suggestions. We drew them from what buyers asked next, related product questions, and useful next steps. For example, if there’s an eligible voucher, the bot can suggest claiming it right in the chat.">
   <div class="eyebrow"><span>AI in e-commerce</span><span class="no"></span></div><div class="role rv" data-d="300">My role: designed where follow-ups come from</div>
   
   <h2>Where the next question comes from</h2>
   <div class="fu-demo-layout">
-    <div class="fu-demo"><div class="fu-head">SHOP ASSISTANT · ILLUSTRATIVE DEMO</div><div class="fu-message">This air fryer has an oil-free mode.</div><div class="fu-label">Suggested follow-up · tap one</div><div class="fu-options"><button type="button" class="fu-option" data-fu="clean" aria-pressed="false">Easy to clean?</button><button type="button" class="fu-option" data-fu="voucher" aria-pressed="false">Any voucher?</button><button type="button" class="fu-option" data-fu="order" aria-pressed="false">How do I order?</button></div><div class="fu-response" id="fuDemoResponse" aria-live="polite">Tap a suggestion to continue the conversation.</div></div>
-    <div class="fu-sources"><div class="fu-source"><b>Related questions</b><span>What real users asked next</span></div><div class="fu-source" style="border-color:var(--sky)"><b>Nearby topics</b><span>Real questions from related topics</span></div><div class="fu-source" style="border-color:var(--mint)"><b>Next step</b><span>For example, ordering after a recommendation</span></div></div>
+    <div class="fu-demo">
+      <div class="fu-head"><span class="fu-back" aria-hidden="true">‹</span><span class="fu-avatar" aria-hidden="true"><svg width="20" height="20"><use href="#i-chat"/></svg></span><div><strong>Shop Assistant</strong><small>Automated replies</small></div><span class="fu-more" aria-hidden="true">···</span></div>
+      <div class="fu-transcript">
+        <div class="fu-time">2:00 AM</div>
+        <div class="fu-bubble mine">Does it have an oil-free mode?</div>
+        <div class="fu-bubble bot">Yes, the 5L model has one.</div>
+        <div class="fu-response" id="fuDemoResponse" aria-live="polite"></div>
+      </div>
+      <div class="fu-option-tray"><div class="fu-label">Suggested for you</div><div class="fu-options"><button type="button" class="fu-option" data-fu="clean" aria-pressed="false">Easy to clean?</button><button type="button" class="fu-option" data-fu="size" aria-pressed="false">How big is it?</button><button type="button" class="fu-option voucher" data-fu="voucher" aria-pressed="false"><svg viewBox="0 0 18 14" width="15" height="13" aria-hidden="true"><path d="M1 2h16v3a2 2 0 0 0 0 4v3H1V9a2 2 0 0 0 0-4z M11 3v2m0 2v2m0 1v1" stroke="currentColor" fill="none" stroke-width="1.4"/></svg> Claim a voucher</button></div></div>
+      <div class="fu-compose" aria-hidden="true"><span>Type a message…</span><b>➤</b></div>
+    </div>
+    <div class="fu-sources"><div class="fu-source"><b>Related questions</b><span>What real users asked next</span></div><div class="fu-source" style="border-color:var(--sky)"><b>Nearby topics</b><span>Real questions from related topics</span></div><div class="fu-source" style="border-color:var(--mint)"><b>Next step</b><span>Show a voucher when the buyer is eligible</span></div></div>
   </div>
 </section>
 
@@ -1899,7 +1928,16 @@ input[type=range]{accent-color:var(--amber);width:100%}
     HOOKS['s-cb1']=function(){reveal('s-cb1');var L=$('cbL');L.classList.remove('on');at(1500,function(){L.classList.add('on');});};
     HOOKS['s-cb2']=function(){reveal('s-cb2');var t=$('cbTs'),sm=$('cbSm');t.classList.remove('sq');sm.classList.remove('on');
       at(3200,function(){t.classList.add('sq');});at(3700,function(){sm.classList.add('on');});};
-    (function(){var box=document.querySelector('#s-cb3 .fu-demo'),out=$('fuDemoResponse');var replies={clean:'Shopper: Easy to clean?\nAssistant: Check the product details for cleaning instructions.',voucher:'Shopper: Any voucher?\nAssistant: Check available vouchers and promotion details.',order:'Shopper: How do I order?\nAssistant: Choose your options and continue to checkout.'};box.addEventListener('click',function(e){var b=e.target.closest('button[data-fu]');if(!b)return;box.querySelectorAll('[data-fu]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});out.style.whiteSpace='pre-line';out.textContent=replies[b.getAttribute('data-fu')];});HOOKS['s-cb3']=function(){out.textContent='Tap a suggestion to continue the conversation.';box.querySelectorAll('[data-fu]').forEach(function(x){x.setAttribute('aria-pressed','false');});reveal('s-cb3');};})();
+    (function(){
+      var box=document.querySelector('#s-cb3 .fu-demo'),out=$('fuDemoResponse');
+      var replies={clean:['Easy to clean?','The basket is removable for cleaning.'],size:['How big is it?','This model has a 5L capacity.'],voucher:['Claim a voucher','There’s a shop voucher you can use at checkout.']};
+      var opts=box.querySelectorAll('[data-fu]');
+      box.addEventListener('click',function(e){var b=e.target.closest('button[data-fu]');if(!b)return;
+        opts.forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});out.innerHTML='';
+        var x=replies[b.getAttribute('data-fu')];mk('div','fu-bubble mine rise',x[0],out);mk('div','fu-bubble bot rise',x[1],out);
+      });
+      HOOKS['s-cb3']=function(){out.innerHTML='';opts.forEach(function(x){x.setAttribute('aria-pressed','false');});reveal('s-cb3');};
+    })();
     document.addEventListener('click',function(ev){var g=ev.target.closest&&ev.target.closest('[data-go]');if(!g)return;var el=document.getElementById(g.getAttribute('data-go')),i=slides.indexOf(el);if(i>=0)show(i);});
   })();
 
