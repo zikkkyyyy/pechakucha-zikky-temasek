@@ -1613,6 +1613,8 @@ input[type=range]{accent-color:var(--amber);width:100%}
   <button id="fs" type="button">Fullscreen</button>
 </div>
 
+<script src="speaker-notes-overrides.js"></script>
+<script src="note-editor.js"></script>
 <script>
 (function(){
   var NS='http://www.w3.org/2000/svg';
@@ -1777,8 +1779,9 @@ input[type=range]{accent-color:var(--amber);width:100%}
   secs.forEach(function(sc){var n=+sc.getAttribute('data-parts')||1;for(var k=1;k<=n;k++){slides.push(sc);partOf.push(k);}});
   var N=slides.length, TN2=slides.filter(function(x){return !x.classList.contains('untimed');}).length;
   var INTRO="Hi everyone, I’m Zikky. Thank you for your time. Before I start my first PechaKucha, let me give you a bit of background. I have five years of product management experience. I’m at Monee, a fintech company that works with Shopee, an e-commerce platform. I work on lending products and funding across multiple regions. Today, I’ll share a little about myself and then tell three stories about AI. Let me start with a quick demo of what I do at work.";
-  function curNote(){return start.classList.contains('off')?noteOf(idx):INTRO;}
-  function noteOf(i){var sc=slides[i];return (partOf[i]>1?sc.getAttribute('data-notes'+partOf[i]):null)||sc.getAttribute('data-notes')||'';}
+  function currentNoteKey(){return start.classList.contains('off')?slides[idx].id+':'+partOf[idx]:'s-cover:1';}
+  function curNote(){return start.classList.contains('off')?noteOf(idx):window.NoteEditor.value('s-cover:1',INTRO);}
+  function noteOf(i){var sc=slides[i],base=(partOf[i]>1?sc.getAttribute('data-notes'+partOf[i]):null)||sc.getAttribute('data-notes')||'';return window.NoteEditor.value(sc.id+':'+partOf[i],base);}
   var stage=document.getElementById('stage'), fill=document.getElementById('fill'), clock=document.getElementById('clock');
   var notes=document.getElementById('notes'), playBtn=document.getElementById('play'), start=document.getElementById('start');
   var idx=0, elapsed=0, playing=false, last=0, finished=false, hold=0, HOLD_MS=2000;
@@ -1858,6 +1861,7 @@ input[type=range]{accent-color:var(--amber);width:100%}
     var bar=d.createElement('div');bar.style.cssText='padding:8px 10px;background:#14233A;color:#fff;font:600 15px monospace;display:flex;flex-wrap:wrap;gap:6px;align-items:center';
     [['← Prev',function(){window.__nav(-1);}],['Play / Pause',function(){window.__pp();}],['Next →',function(){window.__nav(1);}]].forEach(function(item){var b=d.createElement('button');b.textContent=item[0];b.style.cssText='font:600 14px monospace;padding:6px 10px';b.addEventListener('click',item[1]);bar.appendChild(b);});
     var indexButton=d.createElement('button');indexButton.textContent='Index';indexButton.setAttribute('aria-expanded','false');indexButton.style.cssText='font:600 14px monospace;padding:6px 10px';bar.appendChild(indexButton);
+    var editButton=d.createElement('button');editButton.textContent='Edit';editButton.style.cssText='font:600 14px monospace;padding:6px 10px';editButton.addEventListener('click',function(){var key=currentNoteKey();window.NoteEditor.open(key,curNote(),function(){if(currentNoteKey()===key){notes.textContent=curNote();pushNotes();}},d);});bar.appendChild(editButton);
     var pos=d.createElement('span');pos.id='p';pos.style.marginLeft='auto';bar.appendChild(pos);d.body.appendChild(bar);
     var menu=d.createElement('div');menu.hidden=true;menu.style.cssText='max-height:200px;overflow:auto;background:#F5F7FB;padding:8px 12px;border-bottom:1px solid #D3DCEA';menu.setAttribute('aria-label','Appendix index');
     document.querySelectorAll('#s-idx .ixt[data-go]').forEach(function(tile){var id=tile.getAttribute('data-go'),target=slides.findIndex(function(s){return s.id===id;});if(target<0)return;var b=d.createElement('button'),code=tile.querySelector('.ixn'),title=tile.querySelector('b');b.type='button';b.textContent=(code?code.textContent+' · ':'')+(title?title.textContent:'');b.style.cssText='display:block;width:100%;text-align:left;padding:8px;margin:3px 0;border:1px solid #D3DCEA;border-radius:8px;background:#fff;color:#14233A;font:600 15px -apple-system,Helvetica,Arial,sans-serif;cursor:pointer';b.addEventListener('click',function(){menu.hidden=true;indexButton.setAttribute('aria-expanded','false');start.classList.add('off');show(target);});menu.appendChild(b);});
@@ -1880,6 +1884,8 @@ input[type=range]{accent-color:var(--amber);width:100%}
     alert('This browser does not support floating notes. The notes window may be hidden behind the presentation.');
     setupNotesWindow(nwin);
   }
+  window.addEventListener('speaker-notes-refreshed',function(){notes.textContent=curNote();pushNotes();});
+  window.NoteEditor.refresh();
   document.getElementById('nbtn').addEventListener('click',toggleNotes);
   document.getElementById('fs').addEventListener('click',function(){
     try{ if(document.fullscreenElement){document.exitFullscreen();} else {document.documentElement.requestFullscreen();} }catch(e){}
