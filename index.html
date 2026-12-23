@@ -609,6 +609,7 @@ button.chip:hover{border-color:var(--amber)}
 .iqc em{font:700 15px var(--mono);font-style:normal;color:#5B6B82}
 .iqp{display:inline-block;font:500 17px var(--body);background:#FFF4E0;border:1px solid #FFD99A;color:#5B6B82;border-radius:999px;padding:6px 14px;margin:2px 4px 2px 0}
 .iqp.k{background:#E8F3FC;border-color:#BFDDF5}.iqp.g{background:#E4F2F3;border-color:#B7DADD}
+.iwstills{display:grid;grid-template-columns:2.25fr .85fr;gap:10px;margin:14px 0 0;padding:8px 10px 7px;background:#14233A;border-radius:14px}.iwstill{margin:0;min-width:0}.iwstill img{display:block;width:100%;height:188px;object-fit:cover;border-radius:9px;background:#27354A}.iwstill.poster img{object-fit:contain}.iwstill figcaption{margin-top:6px;text-align:center;font:700 11px var(--mono);letter-spacing:.06em;color:#FFC978}.iwsource{margin:5px 0 0;text-align:right;color:#9AA8BA;font:500 10px var(--mono)}
 .iwcomic{display:grid;grid-template-columns:1fr 18px 1fr 18px 1fr 18px 1fr;gap:5px;align-items:stretch;margin-top:2px;padding:8px 10px;background:#14233A;border-radius:12px;color:#fff;font-family:var(--body)}
 .iwflow{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:24px}
 .iwlane{background:#fff;border:1px solid #D3DCEA;border-radius:16px;padding:14px 16px;box-shadow:0 5px 14px rgba(20,35,58,.06)}
@@ -1296,12 +1297,11 @@ input[type=range]{accent-color:var(--amber);width:100%}
   <button class="apxback" data-go="s-idx" type="button">☰ Index</button>
   <h2>One wrong field creates a loop</h2>
   <p style="margin:0 0 12px;color:#5B6B82;font:500 18px var(--body)">A fictionalized <i>Industry</i> example. No real trade data.</p>
-  <div class="iwcomic" aria-label="Four-panel fictional illustration of a booking error">
-    <div class="iwpanel"><span class="iwlabel">1 · INSTRUCTION</span><div class="iwbubble">“Buy USD”</div><div class="iwwho">TRADER</div></div><b class="iwarrow">›</b>
-    <div class="iwpanel"><span class="iwlabel">2 · TICKET</span><div class="iwticket"><span>CCY</span><em>GBP</em></div><span class="iwstamp">TYPO</span><div class="iwwho">BOOKING</div></div><b class="iwarrow">›</b>
-    <div class="iwpanel"><span class="iwlabel">3 · CONTROL</span><div class="iwowner">Compliance<br><b>RETURNED</b><br>currency mismatch</div><div class="iwwho">CONTROL</div></div><b class="iwarrow">›</b>
-    <div class="iwpanel"><span class="iwlabel">4 · REPAIR</span><div class="iwrepair">Fix to <b>USD</b><br>re-check<br>keep the trail</div><div class="iwwho">DESK</div></div>
+  <div class="iwstills">
+    <figure class="iwstill"><img src="industry-phone-still.webp" alt="Industry still showing Harper on a phone at a trading desk"><figcaption>THE DESK GETS THE CALL</figcaption></figure>
+    <figure class="iwstill poster"><img src="industry-poster.webp" alt="Industry promotional poster"><figcaption>THE WORLD OF THE STORY</figcaption></figure>
   </div>
+  <p class="iwsource">User-supplied Industry reference imagery · workflow example is fictionalized</p>
   <div style="margin-top:18px;background:#14233A;color:#fff;border-radius:12px;padding:14px 18px;text-align:center;font:700 20px var(--display)">The control catches the break. The desk owns the repair.</div>
 </section>
 
