@@ -609,7 +609,7 @@ button.chip:hover{border-color:var(--amber)}
 .iqc em{font:700 15px var(--mono);font-style:normal;color:#5B6B82}
 .iqp{display:inline-block;font:500 17px var(--body);background:#FFF4E0;border:1px solid #FFD99A;color:#5B6B82;border-radius:999px;padding:6px 14px;margin:2px 4px 2px 0}
 .iqp.k{background:#E8F3FC;border-color:#BFDDF5}.iqp.g{background:#E4F2F3;border-color:#B7DADD}
-.iwstills{display:grid;grid-template-columns:1.35fr 1.35fr 1.35fr 1.35fr .72fr;gap:7px;margin:14px 0 0;padding:8px 10px 7px;background:#14233A;border-radius:14px}.iwstill{margin:0;min-width:0}.iwstill img{display:block;width:100%;height:142px;object-fit:cover;border-radius:8px;background:#27354A}.iwstill.poster img{object-fit:contain}.iwstill figcaption{margin-top:5px;text-align:center;font:700 9px var(--mono);letter-spacing:.04em;color:#FFC978;white-space:nowrap}.iwsource{margin:5px 0 0;text-align:right;color:#9AA8BA;font:500 10px var(--mono)}
+.iwstills{display:grid;grid-template-columns:1.35fr 1.35fr 1.35fr 1.35fr .72fr;gap:7px;margin:14px 0 0;padding:8px 10px 7px;background:#14233A;border-radius:14px}.iwstill{margin:0;min-width:0}.iwstill img{display:block;width:100%;height:142px;object-fit:cover;border-radius:8px;background:#27354A}.iwstill.poster img{object-fit:contain}.iwstill figcaption{margin-top:5px;text-align:center;font:700 9px var(--mono);letter-spacing:.04em;color:#FFC978;white-space:nowrap}.iwsource{margin:5px 0 0;text-align:right;color:#9AA8BA;font:500 10px var(--mono)}.iwmap{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}.iwmap>div{padding:8px 12px;border-radius:11px;background:#E8F3FC;border-top:3px solid #1F8FE0}.iwmap>div+div{background:#E4F2F3;border-top-color:#3F8F96}.iwmap b{display:block;font:800 12px var(--mono);letter-spacing:.06em;color:#1F8FE0}.iwmap>div+div b{color:#2F6E75}.iwmap span{display:block;margin-top:3px;font:800 17px var(--display);color:#14233A}.iwmap small{display:block;margin-top:2px;font:600 11px var(--body);color:#5B6B82}.iwstory{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:9px;align-items:stretch}.iwstorystep{position:relative;padding:8px 7px 7px;border-radius:10px;background:#fff;border:1px solid #D3DCEA;border-top:4px solid #1F8FE0;box-shadow:0 3px 9px rgba(20,35,58,.06)}.iwstorystep:nth-child(2){border-top-color:#3F8F96}.iwstorystep:nth-child(3){border-top-color:#E5484D;background:#FDECEC}.iwstorystep:nth-child(4){border-top-color:#E5484D;background:#FFF4F4}.iwstorystep:nth-child(5){border-top-color:#E58A00;background:#FFF4E0}.iwstorystep:nth-child(6){border-top-color:#14233A;background:#EEF1F6}.iwstorystep em{display:block;font:800 10px var(--mono);font-style:normal;color:#9AA8BA;margin-bottom:4px}.iwstorystep strong{display:block;font:800 15px/1.04 var(--display);color:#14233A}.iwstorystep small{display:block;margin-top:5px;font:600 10px/1.13 var(--body);color:#5B6B82}.iwstorystep small b{font-weight:800;color:#3D4F68}.iwrisk{margin-top:9px;padding:9px 13px;background:#14233A;border-radius:11px;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:14px;font:700 16px var(--display)}.iwrisk span{color:#FFC978;font:800 11px var(--mono);letter-spacing:.06em;white-space:nowrap}.iwstills.compact{margin-top:9px;padding:6px 8px 5px}.iwstills.compact .iwstill img{height:90px}.iwstills.compact .iwstill figcaption{margin-top:3px;font-size:8px}
 .iwcomic{display:grid;grid-template-columns:1fr 18px 1fr 18px 1fr 18px 1fr;gap:5px;align-items:stretch;margin-top:2px;padding:8px 10px;background:#14233A;border-radius:12px;color:#fff;font-family:var(--body)}
 .iwflow{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:24px}
 .iwlane{background:#fff;border:1px solid #D3DCEA;border-radius:16px;padding:14px 16px;box-shadow:0 5px 14px rgba(20,35,58,.06)}
@@ -1292,22 +1292,33 @@ input[type=range]{accent-color:var(--amber);width:100%}
   <div class="iwtrail"><div><b>IF THE IDEA CHANGES</b>Re-check the approval scope before the desk trades</div><div><b>IF A FIELD BREAKS</b>Return to the owner, fix the ticket, keep the audit trail</div></div>
 </section>
 
-<section class="slide untimed appx" id="s-investstory" data-notes="This is a fictionalized illustration inspired by Industry S1E4, not a Temasek process. The instruction says USD, booking records GBP, compliance returns the mismatch, and the desk fixes and re-checks it. The lesson is simple: after approval, the workflow still needs field-level controls and a clear owner for each break.">
+<section class="slide untimed appx" id="s-investstory" data-notes="This is a fictionalized illustration inspired by Industry S1E4, not a Temasek process. Map it back to the previous workflow: approval is the gate; Book, Execute and Control are the post-approval steps. The desk receives an approved USD requirement, books GBP by mistake, compliance returns the mismatch, and the desk repairs and re-checks it. If the repair misses the market window, the trade opportunity becomes a loss. The lesson is that approval authorizes the trade, but post-approval controls protect execution.">
   <div class="eyebrow"><span>Appendix · A familiar back-and-forth</span><span class="no"></span></div>
   <button class="apxback" data-go="s-idx" type="button">☰ Index</button>
-  <h2>One wrong field creates a loop</h2>
-  <p style="margin:0 0 12px;color:#5B6B82;font:500 18px var(--body)">A fictionalized <i>Industry</i> example. No real trade data.</p>
-  <div class="iwstills">
+  <h2>Approval starts execution. It does not end control.</h2>
+  <p style="margin:0 0 6px;color:#5B6B82;font:500 17px var(--body)">A fictionalized <i>Industry</i> example: one wrong currency field turns an approved trade into a return loop.</p>
+  <div class="iwmap" aria-label="Map back to the previous investment workflow">
+    <div><b>BEFORE APPROVAL · THE GATE</b><span>Idea → checks → approval</span><small>Trading requirement is approved within mandate, risk and counterparty limits.</small></div>
+    <div><b>AFTER APPROVAL · THE EXECUTION LOOP</b><span>Book → execute → settle</span><small>The desk now owns accurate booking, control breaks and settlement.</small></div>
+  </div>
+  <div class="iwstory" aria-label="Six-step fictionalized trading story">
+    <div class="iwstorystep"><em>01 · APPROVED</em><strong>Desk gets the green light</strong><small>Requirement: <b>buy USD</b>. Approval gives permission to trade.</small></div>
+    <div class="iwstorystep"><em>02 · BOOK</em><strong>Desk enters the ticket</strong><small>Post-approval step: book the approved terms into the system.</small></div>
+    <div class="iwstorystep"><em>03 · EXECUTE</em><strong>Wrong CCY field</strong><small>Instruction says USD; ticket records <b>GBP</b>. The trade no longer matches approval.</small></div>
+    <div class="iwstorystep"><em>04 · CONTROL</em><strong>Compliance returns it</strong><small>Currency mismatch is caught before settlement. The ticket goes back to the desk.</small></div>
+    <div class="iwstorystep"><em>05 · REPAIR</em><strong>Desk fixes and re-checks</strong><small>Correct USD, resubmit, preserve the trail. If the cut-off passes, the window closes.</small></div>
+    <div class="iwstorystep"><em>06 · CONSEQUENCE</em><strong>Delay becomes loss</strong><small>Missed price or hedge window can create <b>trading loss</b>, plus an audit exception.</small></div>
+  </div>
+  <div class="iwstills compact">
     <figure class="iwstill"><img src="industry-phone-still.webp" alt="Industry still showing Harper on a phone at a trading desk"><figcaption>THE DESK GETS THE CALL</figcaption></figure>
     <figure class="iwstill"><img src="industry-bloomberg.webp" alt="Industry still showing Harper on a phone at a trading desk"><figcaption>PRESSURE AT THE DESK</figcaption></figure>
     <figure class="iwstill"><img src="industry-tvinsider.jpg" alt="Industry still showing Harper at a trading desk"><figcaption>TRADE FLOOR PRESSURE</figcaption></figure>
     <figure class="iwstill"><img src="industry-handoff.webp" alt="Industry still showing a desk conversation"><figcaption>DESK HANDOFF</figcaption></figure>
     <figure class="iwstill poster"><img src="industry-poster.webp" alt="Industry promotional poster"><figcaption>THE STORY WORLD</figcaption></figure>
   </div>
-  <p class="iwsource">User-supplied and approved external Industry reference imagery · workflow example is fictionalized</p>
-  <div style="margin-top:18px;background:#14233A;color:#fff;border-radius:12px;padding:14px 18px;text-align:center;font:700 20px var(--display)">The control catches the break. The desk owns the repair.</div>
+  <p class="iwsource">User-supplied Industry reference imagery · workflow example is fictionalized</p>
+  <div class="iwrisk"><span>THE LESSON</span><b>Approval authorizes the trade. Post-approval controls protect the execution.</b><span>CONTROL → DESK → WINDOW</span></div>
 </section>
-
 <section class="slide untimed appx" id="s-hub14" data-notes="Each new funder took up to 78 days, 36 of them waiting for Dev, because every rule was hard-coded. I split the logic into modules with a user interface. Now it takes three to seven days.">
   <div class="eyebrow"><span>Background · my current work</span><span class="no"></span></div><button class="apxback" data-go="s-idx" type="button">&#9776; Index</button>
   <h2>My current work: funder onboarding, 78 days to 3</h2>
